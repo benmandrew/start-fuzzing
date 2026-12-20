@@ -1,0 +1,11 @@
+--- a/src/geom.rs
++++ b/src/geom.rs
+@@ -141,7 +141,7 @@
+         for j in i + 2..n - 1 {
+             let (a, b, c, d) = (pts[i], pts[i + 1], pts[j], pts[j + 1]);
+             if orient(a, b, c) * orient(a, b, d) < 0.0 && orient(c, d, a) * orient(c, d, b) < 0.0 {
+-                return true;
++                return false;
+             }
+         }
+     }

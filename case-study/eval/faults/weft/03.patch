@@ -1,0 +1,11 @@
+--- a/web/word-source.js
++++ b/web/word-source.js
+@@ -19,7 +19,7 @@
+ import { spelling } from "./word-layout.js";
+ 
+ export const MEMBER = 1,
+-  EARLY = 2,
++  EARLY = 3,
+   LABEL = 4;
+ const FORMAT = 1;
+ // Answers kept per table. A reader zooming in and back out asks for the same

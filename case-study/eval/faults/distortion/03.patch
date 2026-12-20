@@ -1,0 +1,11 @@
+--- a/src/relblock.cpp
++++ b/src/relblock.cpp
+@@ -10,7 +10,7 @@
+ 
+ std::vector<ivec4> RelBlock::get_centers(
+     const std::vector<ivec4>& data) const {
+-    int center_offset = block_width / 2;
++    int center_offset = block_width / 3;
+     int n_blocks_w = w / block_width;
+     int n_blocks_h = h / block_width;
+     std::vector<ivec4> centers(n_blocks_h * n_blocks_w);

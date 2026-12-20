@@ -1,0 +1,11 @@
+--- a/src/rle.cpp
++++ b/src/rle.cpp
+@@ -62,7 +62,7 @@
+         }
+     }
+     if (total_len < target_len) {
+-        lengths[lengths.size() - 1] +=
++        lengths[lengths.size() + 1] +=
+             target_len - total_len;
+     }
+ }

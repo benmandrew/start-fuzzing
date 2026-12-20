@@ -1,0 +1,95 @@
+{
+  "distortion": {
+    "url": "https://github.com/benmandrew/distortion",
+    "commit": "e7b8e9f8b75a036f75a6d534e510db0b5bdf4491",
+    "edits": [["inc/vec.h", "    static constexpr const vec4 zero = {\n        static_cast<T>(0),\n        static_cast<T>(0),\n        static_cast<T>(0),\n        static_cast<T>(255),\n    };\n", "    static const vec4 zero;\n"], ["inc/vec.h", "    vec4 hsv_to_rgb() const;\n};\n", "    vec4 hsv_to_rgb() const;\n};\n\ntemplate <typename T>\ninline constexpr vec4<T> vec4<T>::zero = {\n    static_cast<T>(0),\n    static_cast<T>(0),\n    static_cast<T>(0),\n    static_cast<T>(255),\n};\n"], ["src/rle.cpp", "    const auto& v = data[0];\n", "    auto v = data[0];\n"], ["src/rle.cpp", "    std::vector<int> lengths;\n    std::vector<ivec4> colours;\n    while", "    lengths.clear();\n    colours.clear();\n    while"], ["src/rle.cpp", "            colours.push_back(v);\n            runlength = 1;", "            colours.push_back(v);\n            v = v_tmp;\n            runlength = 1;"]],
+    "parts": ["src/rle.cpp", "src/relblock.cpp"],
+    "driver": ["distortion.cpp", "zz_driver.cpp"],
+    "build": "clang++ -std=c++23 -O1 -w -Iinc -Ilodepng zz_driver.cpp src/rle.cpp src/relblock.cpp src/image.cpp lodepng/lodepng.cpp -o zz_driver",
+    "drive": "./zz_driver $SEED $N"
+  },
+  "dtlsr": {
+    "url": "https://github.com/benmandrew/DTLSR",
+    "commit": "6271b35664ac04955be25dcd3c120f01eb043bfc",
+    "parts": ["src/algorithm/heap.c", "src/algorithm/link_hist.c", "src/algorithm/ls_graph.c", "src/algorithm/node.c", "src/algorithm/pathfind.c"],
+    "driver": ["dtlsr.c", "zz_driver.c"],
+    "build": "clang -O1 -w -fcommon -D_GNU_SOURCE -DDTLSR -Iinclude zz_driver.c src/algorithm/*.c src/network/*.c src/process/*.c -lm -lpcap -o zz_driver",
+    "drive": "./zz_driver $SEED $N"
+  },
+  "typdiff": {
+    "url": "https://github.com/sou1118/typdiff",
+    "commit": "2f473e667892ace29f6dabfd207dec7800934a9a",
+    "parts": ["src/parse.rs", "src/diff.rs"],
+    "driver": ["typdiff.rs", "examples/zz_driver.rs"],
+    "build": "cargo build --quiet --example zz_driver",
+    "drive": "target/debug/examples/zz_driver $SEED $N"
+  },
+  "meander": {
+    "url": "https://github.com/benmandrew/meander",
+    "commit": "c3cacbaa7d385b4059b148590ccf7febfdb8c9de",
+    "parts": ["src/geom.rs"],
+    "driver": ["meander.rs", "examples/zz_driver.rs"],
+    "build": "cargo build --quiet -p meander-core --example zz_driver",
+    "drive": "target/debug/examples/zz_driver $SEED $N"
+  },
+  "clips": {
+    "url": "https://github.com/benmandrew/clips",
+    "commit": "bf4b3f252ce8daa05240b30e3c64bc9e69e168a2",
+    "parts": ["clips/names.py"],
+    "driver": ["clips.py", "zz_driver.py"],
+    "build": "true",
+    "drive": "python zz_driver.py $SEED $N"
+  },
+  "black": {
+    "url": "https://github.com/black-sat/black",
+    "commit": "8f1ae2229d4a226d9e6b77912b4d25a077d8d6e9",
+    "drop": ["benchmarks"],
+    "memory": "5g",
+    "parts": ["src/lib/src/logic/parser.cpp", "src/lib/src/logic/prettyprint.cpp"],
+    "driver": ["black.cpp", "zz_driver.cpp"],
+    "build": "([ -f zz_build/build.ninja ] || cmake -G Ninja -B zz_build -DCMAKE_BUILD_TYPE=Debug -DENABLE_TESTS=OFF -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ >/dev/null) && ninja -j2 -C zz_build src/lib/libblack.so >/dev/null && clang++ -std=c++20 -w -Isrc/lib/include -Izz_build/src/lib/include zz_driver.cpp -o zz_driver zz_build/src/lib/libblack.so -Wl,-rpath,$PWD/zz_build/src/lib -lfmt -lz3",
+    "drive": "./zz_driver $SEED $N"
+  },
+  "margins": {
+    "url": "https://github.com/benmandrew/margins",
+    "commit": "1268e8fc6b0b13c61efcd50a8283bfca904f3456",
+    "parts": ["internal/service/markup.go"],
+    "driver": ["margins.go", "internal/service/zz_driver_test.go"],
+    "build": "go test -c -o zz_driver ./internal/service",
+    "drive": "./zz_driver -test.run '^TestZZDriver$' | grep ^OUT"
+  },
+  "weft": {
+    "url": "https://github.com/benmandrew/weft",
+    "commit": "bdab103b5f745bedfd270edb0e3c3e9ef3f2ec99",
+    "parts": ["web/word-source.js"],
+    "driver": ["weft.mjs", "zz_driver.mjs"],
+    "build": "true",
+    "drive": "node zz_driver.mjs $SEED $N"
+  },
+  "gawain": {
+    "url": "https://github.com/benmandrew/gawain",
+    "commit": "62dd2a11c96cb9ef8f9491bd03c3daefd3a59ade",
+    "parts": ["src/ltl/parse.rs", "src/ltl/print.rs", "src/ltl/simplify.rs", "src/ltl/canonical.rs"],
+    "driver": ["gawain.rs", "examples/zz_driver.rs"],
+    "build": "cargo build --quiet --example zz_driver",
+    "drive": "target/debug/examples/zz_driver $SEED $N"
+  },
+  "wayfare": {
+    "url": "https://github.com/benmandrew/wayfare",
+    "commit": "6964d94a9824438bb7102bfa9b72f6b04c909a01",
+    "parts": ["wayfare/publish.py"],
+    "functions": ["merge_overview", "coalesce", "_dedupe_reversed", "_chain"],
+    "driver": ["wayfare.py", "zz_driver.py"],
+    "build": "true",
+    "drive": "python zz_driver.py $SEED $N"
+  },
+  "bf": {
+    "pilot": true,
+    "url": "https://github.com/benmandrew/bf",
+    "commit": "9937cf687d3861d78b2cd97fb827da315b433f7d",
+    "parts": ["src/read.c", "src/ir.c"],
+    "driver": ["bf.c", "zz_driver.c"],
+    "build": "clang -O1 -w -D_GNU_SOURCE -Isrc zz_driver.c src/read.c src/ir.c src/interp.c -o zz_driver",
+    "drive": "./zz_driver $SEED $N"
+  }
+}

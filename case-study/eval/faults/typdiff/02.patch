@@ -1,0 +1,11 @@
+--- a/src/diff.rs
++++ b/src/diff.rs
+@@ -229,7 +229,7 @@
+             }
+             tokens.push(&s[start..i]);
+         } else {
+-            tokens.push(&s[i..i + c_len]);
++            tokens.push(&s[i..i - c_len]);
+             i += c_len;
+         }
+     }

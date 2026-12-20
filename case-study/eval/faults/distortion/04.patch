@@ -1,0 +1,11 @@
+--- a/src/rle.cpp
++++ b/src/rle.cpp
+@@ -56,7 +56,7 @@
+                 static_cast<int>(runlength + offset);
+         }
+         total_len += lengths[i];
+-        if (total_len > target_len) {
++        if (total_len >= target_len) {
+             lengths[i] -= total_len - target_len;
+             break;
+         }

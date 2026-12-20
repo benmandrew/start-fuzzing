@@ -1,0 +1,11 @@
+--- a/clips/names.py
++++ b/clips/names.py
+@@ -48,7 +48,7 @@
+ 
+ 
+ def _strip_game(text: str, game: str) -> str:
+-    if not game:
++    if game:
+         return text
+     return re.sub(re.escape(game), " ", text, flags=re.IGNORECASE)
+ 

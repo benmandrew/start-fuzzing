@@ -1,0 +1,11 @@
+--- a/clips/names.py
++++ b/clips/names.py
+@@ -21,7 +21,7 @@
+ _SEPARATED = re.compile(
+     r"(?<!\d)(\d{4})[-_.](\d{2})[-_.](\d{2})"
+     r"[ _T.-]+"
+-    r"(\d{2})[-_.:h](\d{2})[-_.:m](\d{2})(?!\d)"
++    r"(\d{3})[-_.:h](\d{2})[-_.:m](\d{2})(?!\d)"
+ )
+ _COMPACT = re.compile(r"(?<!\d)(\d{4})(\d{2})(\d{2})[_T-]?(\d{2})(\d{2})(\d{2})(?!\d)")
+ # A counter or fraction of a second left after the time: ".01", "_1", "-2".

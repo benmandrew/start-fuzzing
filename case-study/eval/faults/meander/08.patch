@@ -1,0 +1,11 @@
+--- a/src/geom.rs
++++ b/src/geom.rs
+@@ -95,7 +95,7 @@
+         at(seg, t);
+     }
+     out.push(pts[n - 1]);
+-    at(n - 2, 1.0);
++    at(n - 3, 1.0);
+ }
+ 
+ /// Signed Menger curvature at each point (positive = left turn). Endpoints

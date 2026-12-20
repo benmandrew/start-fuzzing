@@ -1,0 +1,11 @@
+--- a/src/diff.rs
++++ b/src/diff.rs
+@@ -222,7 +222,7 @@
+             i += c_len;
+             while i < s.len() {
+                 let next = s[i..].chars().next().unwrap();
+-                if !next.is_ascii_alphanumeric() {
++                if next.is_ascii_alphanumeric() {
+                     break;
+                 }
+                 i += next.len_utf8();

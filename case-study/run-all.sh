@@ -2,8 +2,8 @@
 # Usage: run-all.sh WORKDIR
 # Runs the skill on every project in projects.txt, three at a time, and records
 # the skill's hash and the seconds that each session took. Fails if any session
-# failed. This starts seven Claude Code sessions, which cost about $8 at API
-# prices in December 2026.
+# failed. This starts one Claude Code session for each project. The first seven
+# cost about $8 in total at API prices in December 2026.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)

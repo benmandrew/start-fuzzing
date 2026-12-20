@@ -1,0 +1,11 @@
+--- a/src/lib/src/logic/parser.cpp
++++ b/src/lib/src/logic/parser.cpp
+@@ -171,7 +171,7 @@
+   std::optional<token> 
+   parser::_parser_t::consume(token::punctuation p) {
+     auto tok = peek();
+-    if(!tok || !tok->is<token::punctuation>() ||
++    if(!tok || tok->is<token::punctuation>() ||
+         tok->data<token::punctuation>() != p) {
+       if(tok)
+         return error( // LCOV_EXCL_LINE

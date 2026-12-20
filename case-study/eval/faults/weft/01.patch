@@ -1,0 +1,11 @@
+--- a/web/word-source.js
++++ b/web/word-source.js
+@@ -237,7 +237,7 @@
+       for (let p = this.#start[i]; p < this.#start[i + 1]; p++) {
+         const w = this.#word[p];
+         if (!seen[w]) {
+-          seen[w] = 8;
++          seen[w] = 7;
+           touched.push(w);
+         }
+         seen[w] |= this.#flag[p] & (MEMBER | EARLY);

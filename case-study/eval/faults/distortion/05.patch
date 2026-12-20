@@ -1,0 +1,11 @@
+--- a/src/rle.cpp
++++ b/src/rle.cpp
+@@ -9,7 +9,7 @@
+     colours.clear();
+     while (i < len) {
+         const auto& v_tmp = data[i];
+-        if (v.r != v_tmp.r || v.g != v_tmp.g ||
++        if (v.r != v_tmp.r && v.g != v_tmp.g ||
+             v.b != v_tmp.b || v.a != v_tmp.a) {
+             lengths.push_back(runlength);
+             colours.push_back(v);

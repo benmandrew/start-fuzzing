@@ -1,0 +1,11 @@
+--- a/src/lib/src/logic/prettyprint.cpp
++++ b/src/lib/src/logic/prettyprint.cpp
+@@ -303,7 +303,7 @@
+         return fmt::format("{}. {}", qs, parens_if_needed(q.matrix(), parens));
+       }, // LCOV_EXCL_LINE
+       [](boolean, bool b) {
+-        return b ? "True" : "False";
++        return b ? "False" : "False";
+       },
+       [](negation n, auto arg) {
+         bool needs_parens = does_need_parens(n, arg);

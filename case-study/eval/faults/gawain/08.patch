@@ -1,0 +1,11 @@
+--- a/src/ltl/simplify.rs
++++ b/src/ltl/simplify.rs
+@@ -72,7 +72,7 @@
+             }
+         }
+         BinaryOp::Or => {
+-            if lhs == rhs || rhs.is_false() {
++            if lhs == rhs && rhs.is_false() {
+                 Some(lhs.clone())
+             } else if lhs.is_true() || rhs.is_true() || is_negation_of(lhs, rhs) {
+                 Some(Formula::tt())

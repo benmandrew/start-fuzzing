@@ -1,0 +1,11 @@
+--- a/src/lib/src/logic/prettyprint.cpp
++++ b/src/lib/src/logic/prettyprint.cpp
+@@ -157,7 +157,7 @@
+ 
+     while(i < s.size()) {
+       if(!lexer::is_identifier_char(s[i]))
+-        escaped = true;
++        ;
+       if(s[i] == '}' || s[i] == '\\') {
+         s.insert(i, 1, '\\');
+         i++;

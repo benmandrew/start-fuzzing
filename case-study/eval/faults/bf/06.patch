@@ -1,0 +1,11 @@
+--- a/src/read.c
++++ b/src/read.c
+@@ -20,7 +20,7 @@
+                 }
+                 read_index++;
+         }
+-        source_str[write_index] = '\0';
++        ;
+ }
+ 
+ char program_has_valid_chars(char *source_str, size_t source_len) {

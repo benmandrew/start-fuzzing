@@ -1,0 +1,11 @@
+--- a/src/rle.cpp
++++ b/src/rle.cpp
+@@ -50,7 +50,7 @@
+         int runlength = static_cast<int>(lengths[i]);
+         int offset = static_cast<int>(dist(gen));
+         if (runlength < -offset) {
+-            lengths[i] = 0;
++            lengths[i] = 1;
+         } else {
+             lengths[i] =
+                 static_cast<int>(runlength + offset);

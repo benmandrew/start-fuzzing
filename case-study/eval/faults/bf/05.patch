@@ -1,0 +1,11 @@
+--- a/src/ir.c
++++ b/src/ir.c
+@@ -294,7 +294,7 @@
+ char program_contains_output(struct program *program) {
+         for (size_t cmd_index = 0; cmd_index < program->length; cmd_index++) {
+                 if (program->cmds[cmd_index].type == CMD_SIMPLE_OUTPUT) {
+-                        return 1;
++                        return 0;
+                 }
+         }
+         return 0;

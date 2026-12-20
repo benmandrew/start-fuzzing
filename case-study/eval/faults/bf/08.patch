@@ -1,0 +1,11 @@
+--- a/src/ir.c
++++ b/src/ir.c
+@@ -390,7 +390,7 @@
+ 
+         for (size_t old = 0; old < program->length;) {
+                 struct cmd c = program->cmds[old];
+-                if (c.type == CMD_JUMP_FORWARD && old + 2 < program->length) {
++                if (c.type != CMD_JUMP_FORWARD && old + 2 < program->length) {
+                         struct cmd body = program->cmds[old + 1];
+                         struct cmd close = program->cmds[old + 2];
+                         if ((body.type == CMD_SIMPLE_INC ||

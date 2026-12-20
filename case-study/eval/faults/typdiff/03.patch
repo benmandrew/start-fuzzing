@@ -1,0 +1,11 @@
+--- a/src/parse.rs
++++ b/src/parse.rs
+@@ -90,7 +90,7 @@
+                             false
+                         }
+                     }
+-                    None => false,
++                    None => true,
+                 };
+                 if !joined {
+                     paragraph_buf.push_str(&text);

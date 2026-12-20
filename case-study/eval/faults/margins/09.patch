@@ -1,0 +1,11 @@
+--- a/internal/service/markup.go
++++ b/internal/service/markup.go
+@@ -123,7 +123,7 @@
+ 		case c == '#':
+ 			i = sc.embedded(i + 1)
+ 			continue
+-		case c == '<' && isIdentStart(sc.at(i+1)):
++		case c == '<' || isIdentStart(sc.at(i+1)):
+ 			if j := sc.label(i); j > i {
+ 				i = j
+ 				continue

@@ -1,0 +1,11 @@
+--- a/src/lib/src/logic/parser.cpp
++++ b/src/lib/src/logic/parser.cpp
+@@ -234,7 +234,7 @@
+   static bool is_right_associative(token const&tok)
+   {
+     binary::type t = *tok.data<binary::type>();
+-    return t != binary::type::conjunction && t != binary::type::disjunction;
++    return t == binary::type::conjunction && t != binary::type::disjunction;
+   }
+ 
+   std::optional<formula> 

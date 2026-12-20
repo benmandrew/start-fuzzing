@@ -1,0 +1,11 @@
+--- a/src/diff.rs
++++ b/src/diff.rs
+@@ -36,7 +36,7 @@
+                 new_index, new_len, ..
+             } => {
+                 for b in &new_blocks[new_index..(new_index + new_len)] {
+-                    results.push(DiffResult::Added(b.clone()));
++                    ;
+                 }
+             }
+             DiffOp::Replace {

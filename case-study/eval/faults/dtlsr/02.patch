@@ -1,0 +1,11 @@
+--- a/src/algorithm/link_hist.c
++++ b/src/algorithm/link_hist.c
+@@ -100,7 +100,7 @@
+ 
+ void ts_toggle_state(LSTimeSeries *ts, unsigned long long ms) {
+   ts->curr_link_state = link_state_toggle(ts->curr_link_state);
+-  ts->timestamps[ts->front] = ms;
++  ;
+   ts->front++;
+   if (!ts->full) {
+     ts->n_states++;

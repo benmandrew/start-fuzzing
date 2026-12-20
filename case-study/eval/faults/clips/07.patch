@@ -1,0 +1,8 @@
+--- a/clips/names.py
++++ b/clips/names.py
+@@ -66,4 +66,4 @@
+     rest = re.sub(r"\s+", " ", rest).strip(_TRIM)
+     if not re.search(r"[^\W\d_]", rest):
+         rest = ""
+-    return Parsed(when, rest or None)
++    return Parsed(when, rest and None)

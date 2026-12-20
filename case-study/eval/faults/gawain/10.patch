@@ -1,0 +1,11 @@
+--- a/src/ltl/simplify.rs
++++ b/src/ltl/simplify.rs
+@@ -83,7 +83,7 @@
+             }
+         }
+         BinaryOp::Implies => {
+-            if lhs == rhs || rhs.is_true() || lhs.is_false() {
++            if lhs == rhs || rhs.is_true() && lhs.is_false() {
+                 Some(Formula::tt())
+             } else if lhs.is_true() {
+                 Some(rhs.clone())

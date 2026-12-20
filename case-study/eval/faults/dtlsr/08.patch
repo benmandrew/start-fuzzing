@@ -1,0 +1,11 @@
+--- a/src/algorithm/link_hist.c
++++ b/src/algorithm/link_hist.c
+@@ -79,7 +79,7 @@
+ 
+ // Compute the average uptime weighted by an exponential falloff
+ double ts_weighted_average_uptime(LSTimeSeries *ts, unsigned long long now) {
+-  if (ts->n_states == 1) return (double)link_state_to_bool(ts->curr_link_state);
++  if (ts->n_states == 2) return (double)link_state_to_bool(ts->curr_link_state);
+   double summation, total;
+   // Index to first element
+   size_t first = (ts->front - 1) % TS_SIZE;

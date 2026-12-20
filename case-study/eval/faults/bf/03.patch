@@ -1,0 +1,11 @@
+--- a/src/ir.c
++++ b/src/ir.c
+@@ -340,7 +340,7 @@
+                                 size_t pc = prev->value.simple_count;
+                                 size_t cc = curr.value.simple_count;
+                                 if (cc > pc) {
+-                                        prev->type = opposite_type(prev->type);
++                                        ;
+                                         prev->value.simple_count = cc - pc;
+                                 } else if (cc < pc) {
+                                         prev->value.simple_count = pc - cc;

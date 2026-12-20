@@ -1,0 +1,11 @@
+--- a/src/ir.c
++++ b/src/ir.c
+@@ -395,7 +395,7 @@
+                         struct cmd close = program->cmds[old + 2];
+                         if ((body.type == CMD_SIMPLE_INC ||
+                              body.type == CMD_SIMPLE_DEC) &&
+-                            close.type == CMD_JUMP_BACK &&
++                            close.type != CMD_JUMP_BACK &&
+                             c.value.jump_index == old + 2) {
+                                 old_to_new[old] = new_len;
+                                 old_to_new[old + 1] = SIZE_MAX;

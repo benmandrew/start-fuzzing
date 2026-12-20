@@ -1,0 +1,11 @@
+--- a/src/diff.rs
++++ b/src/diff.rs
+@@ -101,7 +101,7 @@
+     let mut matched_new: Vec<Option<usize>> = vec![None; new_range.len()];
+ 
+     for (oi, ni, _ratio) in &candidates {
+-        if matched_old[*oi].is_none() && matched_new[*ni].is_none() {
++        if matched_old[*oi].is_none() || matched_new[*ni].is_none() {
+             matched_old[*oi] = Some(*ni);
+             matched_new[*ni] = Some(*oi);
+         }

@@ -1,0 +1,10 @@
+--- a/clips/names.py
++++ b/clips/names.py
+@@ -64,6 +64,6 @@
+     # ShadowPlay's instant-replay marker.
+     rest = re.sub(r"\bDVR\b", " ", rest)
+     rest = re.sub(r"\s+", " ", rest).strip(_TRIM)
+-    if not re.search(r"[^\W\d_]", rest):
++    if re.search(r"[^\W\d_]", rest):
+         rest = ""
+     return Parsed(when, rest or None)

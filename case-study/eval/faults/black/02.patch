@@ -1,0 +1,11 @@
+--- a/src/lib/src/logic/parser.cpp
++++ b/src/lib/src/logic/parser.cpp
+@@ -594,7 +594,7 @@
+     );
+ 
+     token tok = *peek();
+-    consume();
++    ;
+ 
+     if(tok.token_type() == token::type::integer) {
+       int64_t value = *tok.data<int64_t>();

@@ -1,0 +1,11 @@
+--- a/wayfare/publish.py
++++ b/wayfare/publish.py
+@@ -544,7 +544,7 @@
+ 
+     def step(node: Point, came_from: int) -> int | None:
+         """The one unused edge continuing through `node`, if it is unambiguous."""
+-        if len(at[node]) != 2:
++        if len(at[node]) != 1:
+             return None
+         nxt = [i for i in at[node] if i != came_from]
+         return nxt[0] if nxt and not used[nxt[0]] else None

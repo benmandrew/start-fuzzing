@@ -1,0 +1,82 @@
+{
+ "candidates": 428,
+ "tried": 74,
+ "dropped": {
+  "build": 2,
+  "time": 0,
+  "same": 23,
+  "easy": 39
+ },
+ "kept": [
+  {
+   "file": "src/ir.c",
+   "line": 561,
+   "old": "for (size_t cmd_index = 0; cmd_index < program->length; cmd_index++) {",
+   "new": "for (size_t cmd_index = 1; cmd_index < program->length; cmd_index++) {",
+   "share": 0.047
+  },
+  {
+   "file": "src/ir.c",
+   "line": 262,
+   "old": "truncated = true;",
+   "new": "truncated = false;",
+   "share": 0.0205
+  },
+  {
+   "file": "src/ir.c",
+   "line": 343,
+   "old": "prev->type = opposite_type(prev->type);",
+   "new": ";",
+   "share": 0.0345
+  },
+  {
+   "file": "src/ir.c",
+   "line": 107,
+   "old": "while (start + consecutive_count + 1 < source_len &&",
+   "new": "while (start + consecutive_count - 1 < source_len &&",
+   "share": 0.134
+  },
+  {
+   "file": "src/ir.c",
+   "line": 297,
+   "old": "return 1;",
+   "new": "return 0;",
+   "share": 0.345
+  },
+  {
+   "file": "src/read.c",
+   "line": 23,
+   "old": "source_str[write_index] = '\\0';",
+   "new": ";",
+   "share": 0.344
+  },
+  {
+   "file": "src/ir.c",
+   "line": 481,
+   "old": "valid = 0;",
+   "new": ";",
+   "share": 0.115
+  },
+  {
+   "file": "src/ir.c",
+   "line": 393,
+   "old": "if (c.type == CMD_JUMP_FORWARD && old + 2 < program->length) {",
+   "new": "if (c.type != CMD_JUMP_FORWARD && old + 2 < program->length) {",
+   "share": 0.3375
+  },
+  {
+   "file": "src/ir.c",
+   "line": 398,
+   "old": "close.type == CMD_JUMP_BACK &&",
+   "new": "close.type != CMD_JUMP_BACK &&",
+   "share": 0.3375
+  },
+  {
+   "file": "src/ir.c",
+   "line": 563,
+   "old": "return 1;",
+   "new": "return 2;",
+   "share": 0.3315
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+--- a/web/word-source.js
++++ b/web/word-source.js
+@@ -118,7 +118,7 @@
+     const centi = new Int16Array(words);
+     let w = 0;
+     for (const [value, run] of t.zipf) {
+-      centi.fill(value, w, w + run);
++      centi.fill(value, w, w - run);
+       w += run;
+     }
+     if (w !== words) throw new Error(`word table Zipf runs cover ${w} of ${words} words`);

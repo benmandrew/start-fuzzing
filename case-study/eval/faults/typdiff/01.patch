@@ -1,0 +1,11 @@
+--- a/src/diff.rs
++++ b/src/diff.rs
+@@ -111,7 +111,7 @@
+     // First: unmatched old blocks as Deleted.
+     for (oi, old_b) in old_range.iter().enumerate() {
+         if matched_old[oi].is_none() {
+-            results.push(DiffResult::Deleted(old_b.clone()));
++            ;
+         }
+     }
+ 

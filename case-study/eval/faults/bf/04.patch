@@ -1,0 +1,11 @@
+--- a/src/ir.c
++++ b/src/ir.c
+@@ -104,7 +104,7 @@
+                         source_str[consecutive_count]);
+                 exit(1);
+         }
+-        while (start + consecutive_count + 1 < source_len &&
++        while (start + consecutive_count - 1 < source_len &&
+                source_str[start + consecutive_count + 1] == first_char) {
+                 consecutive_count++;
+                 command->value.simple_count++;

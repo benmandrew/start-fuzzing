@@ -1,0 +1,11 @@
+--- a/src/ltl/print.rs
++++ b/src/ltl/print.rs
+@@ -70,7 +70,7 @@
+     let Some(first) = chars.next() else {
+         return false;
+     };
+-    (first.is_ascii_alphabetic() || first == '_')
++    (first.is_ascii_alphabetic() || first != '_')
+         && !matches!(first, 'F' | 'G' | 'X')
+         && chars.all(|c| c.is_ascii_alphanumeric() || c == '_')
+         && !matches!(

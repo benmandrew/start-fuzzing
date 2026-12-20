@@ -1,0 +1,11 @@
+--- a/src/ir.c
++++ b/src/ir.c
+@@ -560,7 +560,7 @@
+ char program_contains_input(struct program *program) {
+         for (size_t cmd_index = 0; cmd_index < program->length; cmd_index++) {
+                 if (program->cmds[cmd_index].type == CMD_SIMPLE_INPUT) {
+-                        return 1;
++                        return 2;
+                 }
+         }
+         return 0;

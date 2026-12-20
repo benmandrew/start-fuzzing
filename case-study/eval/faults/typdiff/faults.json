@@ -1,0 +1,82 @@
+{
+ "candidates": 153,
+ "tried": 12,
+ "dropped": {
+  "build": 0,
+  "time": 0,
+  "same": 0,
+  "easy": 2
+ },
+ "kept": [
+  {
+   "file": "src/diff.rs",
+   "line": 114,
+   "old": "results.push(DiffResult::Deleted(old_b.clone()));",
+   "new": ";",
+   "share": 0.204
+  },
+  {
+   "file": "src/diff.rs",
+   "line": 232,
+   "old": "tokens.push(&s[i..i + c_len]);",
+   "new": "tokens.push(&s[i..i - c_len]);",
+   "share": 0.3945
+  },
+  {
+   "file": "src/parse.rs",
+   "line": 93,
+   "old": "None => false,",
+   "new": "None => true,",
+   "share": 0.4145
+  },
+  {
+   "file": "src/diff.rs",
+   "line": 225,
+   "old": "if !next.is_ascii_alphanumeric() {",
+   "new": "if next.is_ascii_alphanumeric() {",
+   "share": 0.331
+  },
+  {
+   "file": "src/parse.rs",
+   "line": 48,
+   "old": "blocks.push(Block::Parbreak);",
+   "new": ";",
+   "share": 0.204
+  },
+  {
+   "file": "src/diff.rs",
+   "line": 82,
+   "old": "if new_b.is_atomic() || old_b.kind() != new_b.kind() {",
+   "new": "if new_b.is_atomic() && old_b.kind() != new_b.kind() {",
+   "share": 0.0525
+  },
+  {
+   "file": "src/parse.rs",
+   "line": 96,
+   "old": "paragraph_buf.push_str(&text);",
+   "new": ";",
+   "share": 0.45
+  },
+  {
+   "file": "src/diff.rs",
+   "line": 104,
+   "old": "if matched_old[*oi].is_none() && matched_new[*ni].is_none() {",
+   "new": "if matched_old[*oi].is_none() || matched_new[*ni].is_none() {",
+   "share": 0.008
+  },
+  {
+   "file": "src/diff.rs",
+   "line": 328,
+   "old": "result.push(span);",
+   "new": ";",
+   "share": 0.3985
+  },
+  {
+   "file": "src/diff.rs",
+   "line": 39,
+   "old": "results.push(DiffResult::Added(b.clone()));",
+   "new": ";",
+   "share": 0.103
+  }
+ ]
+}

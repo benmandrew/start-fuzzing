@@ -1,0 +1,11 @@
+--- a/src/lib/src/logic/prettyprint.cpp
++++ b/src/lib/src/logic/prettyprint.cpp
+@@ -230,7 +230,7 @@
+         return fmt::format("wprev({})", to_string(arg));
+       },
+       [&](addition, auto left, auto right) {
+-        return fmt::format("{} + {}", term_parens(left), term_parens(right));
++        return fmt::format("{} - {}", term_parens(left), term_parens(right));
+       },
+       [&](subtraction, auto left, auto right) {
+         return fmt::format("{} - {}", term_parens(left), term_parens(right));

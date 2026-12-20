@@ -1,0 +1,82 @@
+{
+ "candidates": 192,
+ "tried": 21,
+ "dropped": {
+  "build": 0,
+  "time": 1,
+  "same": 4,
+  "easy": 6
+ },
+ "kept": [
+  {
+   "file": "web/word-source.js",
+   "line": 240,
+   "old": "seen[w] = 8;",
+   "new": "seen[w] = 7;",
+   "share": 0.407
+  },
+  {
+   "file": "web/word-source.js",
+   "line": 236,
+   "old": "if (shallow.has(i)) continue;",
+   "new": "if (shallow.has(i)) break;",
+   "share": 0.369
+  },
+  {
+   "file": "web/word-source.js",
+   "line": 22,
+   "old": "EARLY = 2,",
+   "new": "EARLY = 3,",
+   "share": 0.2355
+  },
+  {
+   "file": "web/word-source.js",
+   "line": 259,
+   "old": "matched[w] = 0;",
+   "new": "matched[w] = 1;",
+   "share": 0.0935
+  },
+  {
+   "file": "web/word-source.js",
+   "line": 285,
+   "old": "out.add(c);",
+   "new": ";",
+   "share": 0.299
+  },
+  {
+   "file": "web/word-source.js",
+   "line": 237,
+   "old": "for (let p = this.#start[i]; p < this.#start[i + 1]; p++) {",
+   "new": "for (let p = this.#start[i]; p < this.#start[i + 2]; p++) {",
+   "share": 0.3115
+  },
+  {
+   "file": "web/word-source.js",
+   "line": 257,
+   "old": "if (bits & MEMBER && fits && this.#centi[w] / 100 >= floor) passed.push(w);",
+   "new": "if (bits & MEMBER && fits && this.#centi[w] / 101 >= floor) passed.push(w);",
+   "share": 0.0165
+  },
+  {
+   "file": "web/word-source.js",
+   "line": 286,
+   "old": "next.push(c);",
+   "new": ";",
+   "share": 0.0895
+  },
+  {
+   "file": "web/word-source.js",
+   "line": 258,
+   "old": "seen[w] = 0;",
+   "new": "seen[w] = 1;",
+   "share": 0.378
+  },
+  {
+   "file": "web/word-source.js",
+   "line": 121,
+   "old": "centi.fill(value, w, w + run);",
+   "new": "centi.fill(value, w, w - run);",
+   "share": 0.4745
+  }
+ ]
+}

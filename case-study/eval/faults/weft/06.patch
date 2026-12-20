@@ -1,0 +1,11 @@
+--- a/web/word-source.js
++++ b/web/word-source.js
+@@ -234,7 +234,7 @@
+     // senses is inside. Kept in `seen` below the 8 that marks it touched.
+     for (const i of nodes) {
+       if (shallow.has(i)) continue;
+-      for (let p = this.#start[i]; p < this.#start[i + 1]; p++) {
++      for (let p = this.#start[i]; p < this.#start[i + 2]; p++) {
+         const w = this.#word[p];
+         if (!seen[w]) {
+           seen[w] = 8;

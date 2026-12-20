@@ -1,0 +1,11 @@
+--- a/src/ltl/parse.rs
++++ b/src/ltl/parse.rs
+@@ -236,7 +236,7 @@
+     fn conjunction(&mut self) -> Result<Formula, ParseError> {
+         let mut lhs = self.temporal()?;
+         while self.peek_binary(&[BinaryOp::And]).is_some() {
+-            self.position += 1;
++            self.position += 0;
+             let rhs = self.temporal()?;
+             lhs = Formula::binary(BinaryOp::And, lhs, rhs);
+         }

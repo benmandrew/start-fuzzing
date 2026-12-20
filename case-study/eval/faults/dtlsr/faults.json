@@ -1,0 +1,82 @@
+{
+ "candidates": 381,
+ "tried": 50,
+ "dropped": {
+  "build": 0,
+  "time": 0,
+  "same": 16,
+  "easy": 24
+ },
+ "kept": [
+  {
+   "file": "src/algorithm/pathfind.c",
+   "line": 48,
+   "old": "for (int i = 0; i < MAX_NODE_NUM; i++) {",
+   "new": "for (int i = 1; i < MAX_NODE_NUM; i++) {",
+   "share": 0.172
+  },
+  {
+   "file": "src/algorithm/link_hist.c",
+   "line": 103,
+   "old": "ts->timestamps[ts->front] = ms;",
+   "new": ";",
+   "share": 0.4645
+  },
+  {
+   "file": "src/algorithm/link_hist.c",
+   "line": 89,
+   "old": "for (int i = 0; i > 2 - (int)ts->n_states; i -= 2) {",
+   "new": "for (int i = 0; i > 3 - (int)ts->n_states; i -= 2) {",
+   "share": 0.1295
+  },
+  {
+   "file": "src/algorithm/ls_graph.c",
+   "line": 89,
+   "old": "int other_neighbour_index = other->neighbour_ids[i] - 1;",
+   "new": "int other_neighbour_index = other->neighbour_ids[i] - 0;",
+   "share": 0.0905
+  },
+  {
+   "file": "src/algorithm/link_hist.c",
+   "line": 95,
+   "old": "if (ts->curr_link_state == LINK_DOWN) {",
+   "new": "if (ts->curr_link_state != LINK_DOWN) {",
+   "share": 0.4645
+  },
+  {
+   "file": "src/algorithm/link_hist.c",
+   "line": 85,
+   "old": "size_t first = (ts->front - 1) % TS_SIZE;",
+   "new": "size_t first = (ts->front - 0) % TS_SIZE;",
+   "share": 0.2995
+  },
+  {
+   "file": "src/algorithm/heap.c",
+   "line": 73,
+   "old": "minheap_heapify(h, smallest);",
+   "new": ";",
+   "share": 0.4345
+  },
+  {
+   "file": "src/algorithm/link_hist.c",
+   "line": 82,
+   "old": "if (ts->n_states == 1) return (double)link_state_to_bool(ts->curr_link_state);",
+   "new": "if (ts->n_states == 2) return (double)link_state_to_bool(ts->curr_link_state);",
+   "share": 0.02
+  },
+  {
+   "file": "src/algorithm/ls_graph.c",
+   "line": 80,
+   "old": "if (other->state == NODE_SEEN && (other->timestamp > this->timestamp)) {",
+   "new": "if (other->state != NODE_SEEN && (other->timestamp > this->timestamp)) {",
+   "share": 0.1105
+  },
+  {
+   "file": "src/algorithm/ls_graph.c",
+   "line": 52,
+   "old": "updated = 1;",
+   "new": "updated = 0;",
+   "share": 0.3175
+  }
+ ]
+}

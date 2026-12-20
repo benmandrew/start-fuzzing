@@ -1,0 +1,11 @@
+--- a/src/ir.c
++++ b/src/ir.c
+@@ -478,7 +478,7 @@
+                                             (int)bk.value.simple_count;
+                                         break;
+                                 default:
+-                                        valid = 0;
++                                        ;
+                                         break;
+                                 }
+                         }

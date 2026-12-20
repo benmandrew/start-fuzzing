@@ -1,0 +1,11 @@
+--- a/wayfare/publish.py
++++ b/wayfare/publish.py
+@@ -558,7 +558,7 @@
+     ]
+     for i in starts + list(range(len(members))):
+         if used[i]:
+-            continue
++            break
+         used[i] = True
+         edge_id, pts = members[i]
+         chain = list(pts)

@@ -1,0 +1,11 @@
+--- a/wayfare/publish.py
++++ b/wayfare/publish.py
+@@ -578,7 +578,7 @@
+                 chain = chain + tail[1:] if forward else list(reversed(tail[1:])) + chain
+                 here = nxt
+ 
+-        if chain[0] > chain[-1]:
++        if chain[0] >= chain[-1]:
+             chain.reverse()
+         out.append((min(ids), chain))
+     return out

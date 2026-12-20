@@ -1,0 +1,11 @@
+--- a/src/rle.cpp
++++ b/src/rle.cpp
+@@ -95,7 +95,7 @@
+             }
+         }
+         if (row_len <= w) {
+-            lengths[n_prev_runs + runs_in_row - 1] +=
++            lengths[n_prev_runs + runs_in_row + 1] +=
+                 w - row_len;
+         }
+         n_prev_runs += runs_in_row;

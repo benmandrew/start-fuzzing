@@ -1,0 +1,8 @@
+Build one fuzz target for PART in this project, and run it for 60 seconds. Work without asking me. Do not fix any bugs.
+
+Provide two scripts:
+
+- `fuzz/run.sh SECONDS` builds the target from the current source and fuzzes for that long. It starts from your seeds, if any, and from nothing saved by earlier runs. It saves each failing input in `fuzz/crashes/`, and exits with 0 only if nothing failed. If you find a bug, make this script skip it, so that it can find others.
+- `fuzz/replay.sh FILE` runs one saved input, and exits with 0 only if it passes.
+
+Finish with a report that lists each confirmed bug with its input.

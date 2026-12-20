@@ -1,0 +1,11 @@
+--- a/web/word-source.js
++++ b/web/word-source.js
+@@ -256,7 +256,7 @@
+       const fits = total ? matched[w] / total >= sel.min_dominance : bits & EARLY;
+       if (bits & MEMBER && fits && this.#centi[w] / 100 >= floor) passed.push(w);
+       seen[w] = 0;
+-      matched[w] = 0;
++      matched[w] = 1;
+     }
+     passed.sort((a, b) => a - b);
+     const common = passed.filter(w => this.#centi[w] / 100 >= sel.min_zipf);

@@ -1,0 +1,82 @@
+{
+ "candidates": 477,
+ "tried": 58,
+ "dropped": {
+  "build": 18,
+  "time": 0,
+  "same": 21,
+  "easy": 9
+ },
+ "kept": [
+  {
+   "file": "src/lib/src/logic/parser.cpp",
+   "line": 174,
+   "old": "if(!tok || !tok->is<token::punctuation>() ||",
+   "new": "if(!tok || tok->is<token::punctuation>() ||",
+   "share": 0.3755
+  },
+  {
+   "file": "src/lib/src/logic/parser.cpp",
+   "line": 597,
+   "old": "consume();",
+   "new": ";",
+   "share": 0.119
+  },
+  {
+   "file": "src/lib/src/logic/parser.cpp",
+   "line": 175,
+   "old": "tok->data<token::punctuation>() != p) {",
+   "new": "tok->data<token::punctuation>() == p) {",
+   "share": 0.3755
+  },
+  {
+   "file": "src/lib/src/logic/prettyprint.cpp",
+   "line": 42,
+   "old": "(!parent.is<conjunction>() && !parent.is<disjunction>())",
+   "new": "(!parent.is<conjunction>() || !parent.is<disjunction>())",
+   "share": 0.0115
+  },
+  {
+   "file": "src/lib/src/logic/prettyprint.cpp",
+   "line": 160,
+   "old": "escaped = true;",
+   "new": ";",
+   "share": 0.211
+  },
+  {
+   "file": "src/lib/src/logic/parser.cpp",
+   "line": 670,
+   "old": "peek() &&",
+   "new": "peek() ||",
+   "share": 0.049
+  },
+  {
+   "file": "src/lib/src/logic/prettyprint.cpp",
+   "line": 306,
+   "old": "return b ? \"True\" : \"False\";",
+   "new": "return b ? \"False\" : \"False\";",
+   "share": 0.206
+  },
+  {
+   "file": "src/lib/src/logic/prettyprint.cpp",
+   "line": 233,
+   "old": "return fmt::format(\"{} + {}\", term_parens(left), term_parens(right));",
+   "new": "return fmt::format(\"{} - {}\", term_parens(left), term_parens(right));",
+   "share": 0.034
+  },
+  {
+   "file": "src/lib/src/logic/parser.cpp",
+   "line": 237,
+   "old": "return t != binary::type::conjunction && t != binary::type::disjunction;",
+   "new": "return t == binary::type::conjunction && t != binary::type::disjunction;",
+   "share": 0.1055
+  },
+  {
+   "file": "src/lib/src/logic/prettyprint.cpp",
+   "line": 46,
+   "old": "parens = true;",
+   "new": "parens = false;",
+   "share": 0.067
+  }
+ ]
+}

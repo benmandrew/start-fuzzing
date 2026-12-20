@@ -1,0 +1,11 @@
+--- a/src/lib/src/logic/prettyprint.cpp
++++ b/src/lib/src/logic/prettyprint.cpp
+@@ -43,7 +43,7 @@
+           || (parent.node_type() != arg.node_type());
+       },
+       [&](comparison) {
+-        parens = true;
++        parens = false;
+       },
+       [&](quantifier) {
+         parens = true;

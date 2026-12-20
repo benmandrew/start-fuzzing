@@ -1,0 +1,11 @@
+--- a/src/parse.rs
++++ b/src/parse.rs
+@@ -45,7 +45,7 @@
+                 // (e.g. around /* textlint-disable */ comments) are semantically
+                 // equivalent to a single paragraph break.
+                 if !matches!(blocks.last(), Some(Block::Parbreak)) {
+-                    blocks.push(Block::Parbreak);
++                    ;
+                 }
+             }
+             Expr::Raw(r) if r.block() => {

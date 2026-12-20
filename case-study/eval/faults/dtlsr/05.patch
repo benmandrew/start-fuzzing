@@ -1,0 +1,11 @@
+--- a/src/algorithm/link_hist.c
++++ b/src/algorithm/link_hist.c
+@@ -92,7 +92,7 @@
+     summation += integral_between(ts->timestamps[idx_left],
+                                   ts->timestamps[idx_right], now);
+   }
+-  if (ts->curr_link_state == LINK_DOWN) {
++  if (ts->curr_link_state != LINK_DOWN) {
+     summation = total - summation;
+   }
+   return pow(summation / total, power);

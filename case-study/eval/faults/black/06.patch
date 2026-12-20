@@ -1,0 +1,11 @@
+--- a/src/lib/src/logic/parser.cpp
++++ b/src/lib/src/logic/parser.cpp
+@@ -667,7 +667,7 @@
+         return {};
+       terms.push_back(*t);
+     } while(
+-      peek() && 
++      peek() || 
+       peek()->data<token::punctuation>() == token::punctuation::comma
+     );
+ 

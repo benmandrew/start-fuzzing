@@ -1,0 +1,11 @@
+--- a/src/rle.cpp
++++ b/src/rle.cpp
+@@ -78,7 +78,7 @@
+             row_len += lengths[n_prev_runs + runs_in_row];
+             runs_in_row++;
+         }
+-        row_len = 0;
++        ;
+         for (int i = 0; i < runs_in_row; i++) {
+             int idx = n_prev_runs + i;
+             int runlength = static_cast<int>(lengths[idx]);

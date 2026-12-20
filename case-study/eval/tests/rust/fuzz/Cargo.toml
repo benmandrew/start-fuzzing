@@ -1,0 +1,16 @@
+[package]
+name = "gawain-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+[package.metadata]
+cargo-fuzz = true
+[dependencies]
+libfuzzer-sys = "0.4"
+gawain = { path = ".." }
+[[bin]]
+name = "ltl"
+path = "fuzz_targets/ltl.rs"
+test = false
+doc = false
+[workspace]

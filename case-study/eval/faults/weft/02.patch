@@ -1,0 +1,11 @@
+--- a/web/word-source.js
++++ b/web/word-source.js
+@@ -233,7 +233,7 @@
+     // Per word: MEMBER, a synset inside holds it; EARLY, one of its first
+     // senses is inside. Kept in `seen` below the 8 that marks it touched.
+     for (const i of nodes) {
+-      if (shallow.has(i)) continue;
++      if (shallow.has(i)) break;
+       for (let p = this.#start[i]; p < this.#start[i + 1]; p++) {
+         const w = this.#word[p];
+         if (!seen[w]) {

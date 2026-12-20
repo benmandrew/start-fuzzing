@@ -1,0 +1,11 @@
+--- a/src/geom.rs
++++ b/src/geom.rs
+@@ -139,7 +139,7 @@
+     let n = pts.len();
+     for i in 0..n.saturating_sub(1) {
+         for j in i + 2..n - 1 {
+-            let (a, b, c, d) = (pts[i], pts[i + 1], pts[j], pts[j + 1]);
++            let (a, b, c, d) = (pts[i], pts[i + 1], pts[j], pts[j + 0]);
+             if orient(a, b, c) * orient(a, b, d) < 0.0 && orient(c, d, a) * orient(c, d, b) < 0.0 {
+                 return true;
+             }

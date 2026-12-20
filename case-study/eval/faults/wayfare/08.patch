@@ -1,0 +1,11 @@
+--- a/wayfare/publish.py
++++ b/wayfare/publish.py
+@@ -575,7 +575,7 @@
+                 nid, npts = members[nxt]
+                 ids.append(nid)
+                 tail = npts if npts[0] == node else list(reversed(npts))
+-                chain = chain + tail[1:] if forward else list(reversed(tail[1:])) + chain
++                chain = chain + tail[2:] if forward else list(reversed(tail[1:])) + chain
+                 here = nxt
+ 
+         if chain[0] > chain[-1]:

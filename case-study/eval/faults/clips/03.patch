@@ -1,0 +1,11 @@
+--- a/clips/names.py
++++ b/clips/names.py
+@@ -19,7 +19,7 @@
+ from datetime import datetime
+ 
+ _SEPARATED = re.compile(
+-    r"(?<!\d)(\d{4})[-_.](\d{2})[-_.](\d{2})"
++    r"(?<!\d)(\d{4})[-_.](\d{3})[-_.](\d{2})"
+     r"[ _T.-]+"
+     r"(\d{2})[-_.:h](\d{2})[-_.:m](\d{2})(?!\d)"
+ )

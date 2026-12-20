@@ -1,0 +1,11 @@
+--- a/src/algorithm/ls_graph.c
++++ b/src/algorithm/ls_graph.c
+@@ -77,7 +77,7 @@
+     updated = 1;
+   }
+   // other is a seen node we have also seen, but a more recent version
+-  if (other->state == NODE_SEEN && (other->timestamp > this->timestamp)) {
++  if (other->state != NODE_SEEN && (other->timestamp > this->timestamp)) {
+     if (!nodes_eq(this, other)) {
+       memcpy(this, other, sizeof(Node));
+       updated = 1;

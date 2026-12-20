@@ -1,0 +1,11 @@
+--- a/wayfare/publish.py
++++ b/wayfare/publish.py
+@@ -361,7 +361,7 @@
+     read = len(ids)
+ 
+     def points_of(i: int) -> list[Point]:
+-        return [(coords[2 * j], coords[2 * j + 1]) for j in range(starts[i], starts[i + 1])]
++        return [(coords[2 * j], coords[2 * j + 1]) for j in range(starts[i], starts[i + 2])]
+ 
+     def merged() -> Iterator[tuple[dict[str, Any], list[list[float]]]]:
+         # A group at a time, so only the largest one's geometry is ever materialised as

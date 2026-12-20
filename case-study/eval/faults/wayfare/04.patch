@@ -1,0 +1,11 @@
+--- a/wayfare/publish.py
++++ b/wayfare/publish.py
+@@ -567,7 +567,7 @@
+         for forward in (True, False):
+             here = i
+             while True:
+-                node = chain[-1] if forward else chain[0]
++                node = chain[-2] if forward else chain[0]
+                 nxt = step(node, here)
+                 if nxt is None:
+                     break

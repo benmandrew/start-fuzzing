@@ -1,0 +1,11 @@
+--- a/src/ir.c
++++ b/src/ir.c
+@@ -259,7 +259,7 @@
+                              repeat_index++) {
+                                 if (!label_append(out, out_size, &len,
+                                                   symbol)) {
+-                                        truncated = true;
++                                        truncated = false;
+                                         break;
+                                 }
+                         }

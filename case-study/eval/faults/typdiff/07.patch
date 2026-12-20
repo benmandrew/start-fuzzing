@@ -1,0 +1,11 @@
+--- a/src/parse.rs
++++ b/src/parse.rs
+@@ -93,7 +93,7 @@
+                     None => false,
+                 };
+                 if !joined {
+-                    paragraph_buf.push_str(&text);
++                    ;
+                 }
+             }
+             Expr::Text(_)

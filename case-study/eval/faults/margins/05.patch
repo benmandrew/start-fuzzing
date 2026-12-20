@@ -1,0 +1,11 @@
+--- a/internal/service/markup.go
++++ b/internal/service/markup.go
+@@ -128,7 +128,7 @@
+ 				i = j
+ 				continue
+ 			}
+-		case c == '@' && isIdentStart(sc.at(i+1)):
++		case c == '@' || isIdentStart(sc.at(i+1)):
+ 			// A reference, possibly with a [supplement] after it.
+ 			j := i + 1
+ 			for j < len(sc.src) && (isIdentChar(sc.src[j]) || sc.src[j] == ':' || sc.src[j] == '.' && isIdentChar(sc.at(j+1))) {

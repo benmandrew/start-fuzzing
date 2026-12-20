@@ -1,0 +1,11 @@
+--- a/src/diff.rs
++++ b/src/diff.rs
+@@ -79,7 +79,7 @@
+             None => continue,
+         };
+         for (ni, new_b) in new_range.iter().enumerate() {
+-            if new_b.is_atomic() || old_b.kind() != new_b.kind() {
++            if new_b.is_atomic() && old_b.kind() != new_b.kind() {
+                 continue;
+             }
+             let new_text = match new_b.diff_text() {

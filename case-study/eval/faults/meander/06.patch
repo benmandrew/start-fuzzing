@@ -1,0 +1,11 @@
+--- a/src/geom.rs
++++ b/src/geom.rs
+@@ -145,7 +145,7 @@
+             }
+         }
+     }
+-    false
++    true
+ }
+ 
+ #[cfg(test)]

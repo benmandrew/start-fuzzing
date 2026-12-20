@@ -1,0 +1,11 @@
+--- a/src/ltl/print.rs
++++ b/src/ltl/print.rs
+@@ -87,7 +87,7 @@
+         Node::Atom(name) => write!(out, "\"{name}\""),
+         Node::Unary(op, child) => {
+             out.write_str(match op {
+-                UnaryOp::Not => "!",
++                UnaryOp::Not => "",
+                 UnaryOp::Next => "X",
+                 UnaryOp::Eventually => "F",
+                 UnaryOp::Globally => "G",

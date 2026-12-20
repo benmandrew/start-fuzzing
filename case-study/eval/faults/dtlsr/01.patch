@@ -1,0 +1,11 @@
+--- a/src/algorithm/pathfind.c
++++ b/src/algorithm/pathfind.c
+@@ -45,7 +45,7 @@
+ 
+ MinHeap heap_init(DijkstraNode *nodes) {
+   MinHeap h = minheap_alloc(MAX_NODE_NUM);
+-  for (int i = 0; i < MAX_NODE_NUM; i++) {
++  for (int i = 1; i < MAX_NODE_NUM; i++) {
+     if (nodes[i].state == NODE_SEEN) {
+       minheap_insert(&h, &nodes[i]);
+     }

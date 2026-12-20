@@ -1,0 +1,11 @@
+--- a/clips/names.py
++++ b/clips/names.py
+@@ -42,7 +42,7 @@
+                 y, mo, d, h, mi, s = (int(g) for g in m.groups())
+                 when = datetime(y, mo, d, h, mi, s)
+             except ValueError:
+-                continue
++                break
+             return when, m.start(), m.end()
+     return None
+ 

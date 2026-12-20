@@ -1,0 +1,11 @@
+--- a/src/algorithm/link_hist.c
++++ b/src/algorithm/link_hist.c
+@@ -86,7 +86,7 @@
+   // If full, we need to compute index to last element
+   total = integral_between(ts->timestamps[last_idx(ts)], now, now);
+   summation = integral_between(ts->timestamps[first], now, now);
+-  for (int i = 0; i > 2 - (int)ts->n_states; i -= 2) {
++  for (int i = 0; i > 3 - (int)ts->n_states; i -= 2) {
+     int idx_left = (i + first - 2) % TS_SIZE;
+     int idx_right = (i + first - 1) % TS_SIZE;
+     summation += integral_between(ts->timestamps[idx_left],

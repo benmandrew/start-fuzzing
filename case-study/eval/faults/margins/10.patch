@@ -1,0 +1,11 @@
+--- a/internal/service/markup.go
++++ b/internal/service/markup.go
+@@ -111,7 +111,7 @@
+ 		case c == '/' && sc.at(i+1) == '/' && !sc.afterScheme(i):
+ 			i = sc.lineComment(i)
+ 			continue
+-		case c == '/' && sc.at(i+1) == '*':
++		case c == '/' && sc.at(i+2) == '*':
+ 			i = sc.blockComment(i)
+ 			continue
+ 		case c == '`':

@@ -1,0 +1,82 @@
+{
+ "candidates": 136,
+ "tried": 56,
+ "dropped": {
+  "build": 0,
+  "time": 0,
+  "same": 6,
+  "easy": 40
+ },
+ "kept": [
+  {
+   "file": "src/rle.cpp",
+   "line": 98,
+   "old": "lengths[n_prev_runs + runs_in_row - 1] +=",
+   "new": "lengths[n_prev_runs + runs_in_row + 1] +=",
+   "share": 0.1905
+  },
+  {
+   "file": "src/relblock.cpp",
+   "line": 21,
+   "old": "(j * block_width + center_offset) * w +",
+   "new": "(j * block_width - center_offset) * w +",
+   "share": 0.177
+  },
+  {
+   "file": "src/relblock.cpp",
+   "line": 13,
+   "old": "int center_offset = block_width / 2;",
+   "new": "int center_offset = block_width / 3;",
+   "share": 0.1155
+  },
+  {
+   "file": "src/rle.cpp",
+   "line": 59,
+   "old": "if (total_len > target_len) {",
+   "new": "if (total_len >= target_len) {",
+   "share": 0.082
+  },
+  {
+   "file": "src/rle.cpp",
+   "line": 12,
+   "old": "if (v.r != v_tmp.r || v.g != v_tmp.g ||",
+   "new": "if (v.r != v_tmp.r && v.g != v_tmp.g ||",
+   "share": 0.408
+  },
+  {
+   "file": "src/rle.cpp",
+   "line": 81,
+   "old": "row_len = 0;",
+   "new": ";",
+   "share": 0.32
+  },
+  {
+   "file": "src/rle.cpp",
+   "line": 99,
+   "old": "w - row_len;",
+   "new": "w + row_len;",
+   "share": 0.32
+  },
+  {
+   "file": "src/rle.cpp",
+   "line": 56,
+   "old": "static_cast<int>(runlength + offset);",
+   "new": "static_cast<int>(runlength - offset);",
+   "share": 0.4675
+  },
+  {
+   "file": "src/rle.cpp",
+   "line": 53,
+   "old": "lengths[i] = 0;",
+   "new": "lengths[i] = 1;",
+   "share": 0.3515
+  },
+  {
+   "file": "src/rle.cpp",
+   "line": 65,
+   "old": "lengths[lengths.size() - 1] +=",
+   "new": "lengths[lengths.size() + 1] +=",
+   "share": 0.299
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+--- a/wayfare/publish.py
++++ b/wayfare/publish.py
+@@ -537,7 +537,7 @@
+     at: dict[Point, list[int]] = defaultdict(list)
+     for i, (_, pts) in enumerate(members):
+         at[pts[0]].append(i)
+-        at[pts[-1]].append(i)
++        at[pts[-2]].append(i)
+ 
+     used = [False] * len(members)
+     out: list[Member] = []

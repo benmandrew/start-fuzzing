@@ -1,0 +1,82 @@
+{
+ "candidates": 246,
+ "tried": 55,
+ "dropped": {
+  "build": 5,
+  "time": 2,
+  "same": 8,
+  "easy": 30
+ },
+ "kept": [
+  {
+   "file": "src/geom.rs",
+   "line": 142,
+   "old": "let (a, b, c, d) = (pts[i], pts[i + 1], pts[j], pts[j + 1]);",
+   "new": "let (a, b, c, d) = (pts[i], pts[i + 1], pts[j], pts[j + 0]);",
+   "share": 0.4205
+  },
+  {
+   "file": "src/geom.rs",
+   "line": 126,
+   "old": "if len > 0.0 {",
+   "new": "if len >= 0.0 {",
+   "share": 0.001
+  },
+  {
+   "file": "src/geom.rs",
+   "line": 137,
+   "old": "(b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])",
+   "new": "(b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] + a[0])",
+   "share": 0.3245
+  },
+  {
+   "file": "src/geom.rs",
+   "line": 16,
+   "old": "let (ab, ap) = ([b[0] - a[0], b[1] - a[1]], [p[0] - a[0], p[1] - a[1]]);",
+   "new": "let (ab, ap) = ([b[0] + a[0], b[1] - a[1]], [p[0] - a[0], p[1] - a[1]]);",
+   "share": 0.451
+  },
+  {
+   "file": "src/geom.rs",
+   "line": 19,
+   "old": "((ap[0] * ab[0] + ap[1] * ab[1]) / len2).clamp(0.0, 1.0)",
+   "new": "((ap[0] * ab[0] + ap[0] * ab[1]) / len2).clamp(0.0, 1.0)",
+   "share": 0.4065
+  },
+  {
+   "file": "src/geom.rs",
+   "line": 148,
+   "old": "false",
+   "new": "true",
+   "share": 0.1655
+  },
+  {
+   "file": "src/geom.rs",
+   "line": 17,
+   "old": "let len2 = ab[0] * ab[0] + ab[1] * ab[1];",
+   "new": "let len2 = ab[0] * ab[1] + ab[1] * ab[1];",
+   "share": 0.349
+  },
+  {
+   "file": "src/geom.rs",
+   "line": 98,
+   "old": "at(n - 2, 1.0);",
+   "new": "at(n - 3, 1.0);",
+   "share": 0.2875
+  },
+  {
+   "file": "src/geom.rs",
+   "line": 53,
+   "old": "let v = if seg + 1 < vals.len() {",
+   "new": "let v = if seg + 1 <= vals.len() {",
+   "share": 0.293
+  },
+  {
+   "file": "src/geom.rs",
+   "line": 144,
+   "old": "return true;",
+   "new": "return false;",
+   "share": 0.4205
+  }
+ ]
+}

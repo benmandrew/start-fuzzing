@@ -1,0 +1,11 @@
+--- a/src/diff.rs
++++ b/src/diff.rs
+@@ -325,7 +325,7 @@
+             last.text.push_str(&span.text);
+             continue;
+         }
+-        result.push(span);
++        ;
+     }
+     result
+ }

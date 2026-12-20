@@ -1,0 +1,11 @@
+--- a/src/algorithm/ls_graph.c
++++ b/src/algorithm/ls_graph.c
+@@ -49,7 +49,7 @@
+     // other is a seen node that we only know of opaquely
+     if (this->state == NODE_OPAQUE && other->state == NODE_SEEN) {
+       memcpy(this, other, sizeof(Node));
+-      updated = 1;
++      updated = 0;
+     }
+     // other is a seen node we have also seen, but a more recent version
+     if (other->state == NODE_SEEN && (other->timestamp > this->timestamp)) {

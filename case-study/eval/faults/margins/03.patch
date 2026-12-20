@@ -1,0 +1,11 @@
+--- a/internal/service/markup.go
++++ b/internal/service/markup.go
+@@ -339,7 +339,7 @@
+ }
+ 
+ func (sc *scanner) semicolon(i int) int {
+-	if sc.at(i) == ';' {
++	if sc.at(i) != ';' {
+ 		return i + 1
+ 	}
+ 	return i

@@ -1,0 +1,11 @@
+--- a/src/relblock.cpp
++++ b/src/relblock.cpp
+@@ -18,7 +18,7 @@
+         for (int i = 0; i < n_blocks_w; i++) {
+             int target_i = j * n_blocks_w + i;
+             int source_i =
+-                (j * block_width + center_offset) * w +
++                (j * block_width - center_offset) * w +
+                 i * block_width + center_offset;
+             centers[target_i] = data[source_i];
+         }

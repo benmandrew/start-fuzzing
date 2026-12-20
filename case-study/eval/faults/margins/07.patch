@@ -1,0 +1,11 @@
+--- a/internal/service/markup.go
++++ b/internal/service/markup.go
+@@ -92,7 +92,7 @@
+ 			}
+ 			if c >= '0' && c <= '9' {
+ 				j := i
+-				for j < len(sc.src) && sc.src[j] >= '0' && sc.src[j] <= '9' {
++				for j < len(sc.src) || sc.src[j] >= '0' && sc.src[j] <= '9' {
+ 					sc.class[j] = posMarkup
+ 					j++
+ 				}

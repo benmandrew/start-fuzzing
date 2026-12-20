@@ -1,0 +1,82 @@
+{
+ "candidates": 82,
+ "tried": 24,
+ "dropped": {
+  "build": 0,
+  "time": 1,
+  "same": 4,
+  "easy": 9
+ },
+ "kept": [
+  {
+   "file": "wayfare/publish.py",
+   "line": 557,
+   "old": "if len(at[pts[0]]) != 2 or len(at[pts[-1]]) != 2",
+   "new": "if len(at[pts[1]]) != 2 or len(at[pts[-1]]) != 2",
+   "share": 0.118
+  },
+  {
+   "file": "wayfare/publish.py",
+   "line": 364,
+   "old": "return [(coords[2 * j], coords[2 * j + 1]) for j in range(starts[i], starts[i + 1])]",
+   "new": "return [(coords[2 * j], coords[2 * j + 1]) for j in range(starts[i], starts[i + 2])]",
+   "share": 0.118
+  },
+  {
+   "file": "wayfare/publish.py",
+   "line": 561,
+   "old": "continue",
+   "new": "break",
+   "share": 0.168
+  },
+  {
+   "file": "wayfare/publish.py",
+   "line": 570,
+   "old": "node = chain[-1] if forward else chain[0]",
+   "new": "node = chain[-2] if forward else chain[0]",
+   "share": 0.4095
+  },
+  {
+   "file": "wayfare/publish.py",
+   "line": 549,
+   "old": "nxt = [i for i in at[node] if i != came_from]",
+   "new": "nxt = [i for i in at[node] if i == came_from]",
+   "share": 0.487
+  },
+  {
+   "file": "wayfare/publish.py",
+   "line": 577,
+   "old": "tail = npts if npts[0] == node else list(reversed(npts))",
+   "new": "tail = npts if npts[0] != node else list(reversed(npts))",
+   "share": 0.487
+  },
+  {
+   "file": "wayfare/publish.py",
+   "line": 540,
+   "old": "at[pts[-1]].append(i)",
+   "new": "at[pts[-2]].append(i)",
+   "share": 0.487
+  },
+  {
+   "file": "wayfare/publish.py",
+   "line": 578,
+   "old": "chain = chain + tail[1:] if forward else list(reversed(tail[1:])) + chain",
+   "new": "chain = chain + tail[2:] if forward else list(reversed(tail[1:])) + chain",
+   "share": 0.302
+  },
+  {
+   "file": "wayfare/publish.py",
+   "line": 581,
+   "old": "if chain[0] > chain[-1]:",
+   "new": "if chain[0] >= chain[-1]:",
+   "share": 0.219
+  },
+  {
+   "file": "wayfare/publish.py",
+   "line": 547,
+   "old": "if len(at[node]) != 2:",
+   "new": "if len(at[node]) != 1:",
+   "share": 0.487
+  }
+ ]
+}

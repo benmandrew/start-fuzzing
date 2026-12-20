@@ -1,0 +1,82 @@
+{
+ "candidates": 343,
+ "tried": 14,
+ "dropped": {
+  "build": 0,
+  "time": 1,
+  "same": 2,
+  "easy": 1
+ },
+ "kept": [
+  {
+   "file": "internal/service/markup.go",
+   "line": 39,
+   "old": "return c == '_' || c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= 0x80",
+   "new": "return c == '_' || c > 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= 0x80",
+   "share": 0.0855
+  },
+  {
+   "file": "internal/service/markup.go",
+   "line": 174,
+   "old": "for i < len(sc.src) && sc.src[i] != '\\n' {",
+   "new": "for i <= len(sc.src) && sc.src[i] != '\\n' {",
+   "share": 0.1955
+  },
+  {
+   "file": "internal/service/markup.go",
+   "line": 342,
+   "old": "if sc.at(i) == ';' {",
+   "new": "if sc.at(i) != ';' {",
+   "share": 0.418
+  },
+  {
+   "file": "internal/service/markup.go",
+   "line": 170,
+   "old": "return i > 0 && sc.src[i-1] == ':'",
+   "new": "return i > 0 && sc.src[i-1] != ':'",
+   "share": 0.0655
+  },
+  {
+   "file": "internal/service/markup.go",
+   "line": 131,
+   "old": "case c == '@' && isIdentStart(sc.at(i+1)):",
+   "new": "case c == '@' || isIdentStart(sc.at(i+1)):",
+   "share": 0.281
+  },
+  {
+   "file": "internal/service/markup.go",
+   "line": 58,
+   "old": "return true",
+   "new": "return false",
+   "share": 0.1325
+  },
+  {
+   "file": "internal/service/markup.go",
+   "line": 95,
+   "old": "for j < len(sc.src) && sc.src[j] >= '0' && sc.src[j] <= '9' {",
+   "new": "for j < len(sc.src) || sc.src[j] >= '0' && sc.src[j] <= '9' {",
+   "share": 0.033
+  },
+  {
+   "file": "internal/service/markup.go",
+   "line": 370,
+   "old": "case c == '/' && sc.at(i+1) == '*':",
+   "new": "case c == '/' && sc.at(i+1) != '*':",
+   "share": 0.009
+  },
+  {
+   "file": "internal/service/markup.go",
+   "line": 126,
+   "old": "case c == '<' && isIdentStart(sc.at(i+1)):",
+   "new": "case c == '<' || isIdentStart(sc.at(i+1)):",
+   "share": 0.146
+  },
+  {
+   "file": "internal/service/markup.go",
+   "line": 114,
+   "old": "case c == '/' && sc.at(i+1) == '*':",
+   "new": "case c == '/' && sc.at(i+2) == '*':",
+   "share": 0.077
+  }
+ ]
+}

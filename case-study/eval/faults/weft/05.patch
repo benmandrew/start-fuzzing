@@ -1,0 +1,11 @@
+--- a/web/word-source.js
++++ b/web/word-source.js
+@@ -282,7 +282,7 @@
+         for (let k = kids.start[i]; k < kids.start[i + 1]; k++) {
+           const c = kids.list[k];
+           if (!out.has(c)) {
+-            out.add(c);
++            ;
+             next.push(c);
+           }
+         }

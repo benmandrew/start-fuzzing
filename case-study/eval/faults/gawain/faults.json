@@ -1,0 +1,82 @@
+{
+ "candidates": 217,
+ "tried": 15,
+ "dropped": {
+  "build": 1,
+  "time": 0,
+  "same": 0,
+  "easy": 4
+ },
+ "kept": [
+  {
+   "file": "src/ltl/parse.rs",
+   "line": 239,
+   "old": "self.position += 1;",
+   "new": "self.position += 0;",
+   "share": 0.1915
+  },
+  {
+   "file": "src/ltl/print.rs",
+   "line": 73,
+   "old": "(first.is_ascii_alphabetic() || first == '_')",
+   "new": "(first.is_ascii_alphabetic() || first != '_')",
+   "share": 0.0015
+  },
+  {
+   "file": "src/ltl/simplify.rs",
+   "line": 77,
+   "old": "} else if lhs.is_true() || rhs.is_true() || is_negation_of(lhs, rhs) {",
+   "new": "} else if lhs.is_false() || rhs.is_true() || is_negation_of(lhs, rhs) {",
+   "share": 0.0415
+  },
+  {
+   "file": "src/ltl/parse.rs",
+   "line": 70,
+   "old": "(\"X[!]\", Token::StrongNext),",
+   "new": "(\"X[]\", Token::StrongNext),",
+   "share": 0.135
+  },
+  {
+   "file": "src/ltl/simplify.rs",
+   "line": 79,
+   "old": "} else if lhs.is_false() {",
+   "new": "} else if lhs.is_true() {",
+   "share": 0.0195
+  },
+  {
+   "file": "src/ltl/parse.rs",
+   "line": 125,
+   "old": ".find(|c: char| !c.is_ascii_digit())",
+   "new": ".find(|c: char| c.is_ascii_digit())",
+   "share": 0.4455
+  },
+  {
+   "file": "src/ltl/simplify.rs",
+   "line": 149,
+   "old": "(lhs == rhs).then(|| lhs.clone())",
+   "new": "(lhs != rhs).then(|| lhs.clone())",
+   "share": 0.048
+  },
+  {
+   "file": "src/ltl/simplify.rs",
+   "line": 75,
+   "old": "if lhs == rhs || rhs.is_false() {",
+   "new": "if lhs == rhs && rhs.is_false() {",
+   "share": 0.026
+  },
+  {
+   "file": "src/ltl/print.rs",
+   "line": 90,
+   "old": "UnaryOp::Not => \"!\",",
+   "new": "UnaryOp::Not => \"\",",
+   "share": 0.263
+  },
+  {
+   "file": "src/ltl/simplify.rs",
+   "line": 86,
+   "old": "if lhs == rhs || rhs.is_true() || lhs.is_false() {",
+   "new": "if lhs == rhs || rhs.is_true() && lhs.is_false() {",
+   "share": 0.03
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+--- a/src/lib/src/logic/prettyprint.cpp
++++ b/src/lib/src/logic/prettyprint.cpp
+@@ -39,7 +39,7 @@
+     arg.match(
+       [&](binary) {
+         parens = 
+-        (!parent.is<conjunction>() && !parent.is<disjunction>())
++        (!parent.is<conjunction>() || !parent.is<disjunction>())
+           || (parent.node_type() != arg.node_type());
+       },
+       [&](comparison) {

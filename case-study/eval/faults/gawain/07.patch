@@ -1,0 +1,11 @@
+--- a/src/ltl/simplify.rs
++++ b/src/ltl/simplify.rs
+@@ -146,7 +146,7 @@
+ }
+ 
+ fn self_join(lhs: &Formula, rhs: &Formula) -> Option<Formula> {
+-    (lhs == rhs).then(|| lhs.clone())
++    (lhs != rhs).then(|| lhs.clone())
+ }
+ 
+ #[cfg(test)]

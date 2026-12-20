@@ -1,0 +1,11 @@
+--- a/wayfare/publish.py
++++ b/wayfare/publish.py
+@@ -554,7 +554,7 @@
+     starts = [
+         i
+         for i, (_, pts) in enumerate(members)
+-        if len(at[pts[0]]) != 2 or len(at[pts[-1]]) != 2
++        if len(at[pts[1]]) != 2 or len(at[pts[-1]]) != 2
+     ]
+     for i in starts + list(range(len(members))):
+         if used[i]:

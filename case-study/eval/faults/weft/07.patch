@@ -1,0 +1,11 @@
+--- a/web/word-source.js
++++ b/web/word-source.js
+@@ -254,7 +254,7 @@
+       const bits = seen[w];
+       const total = this.#tagged[w];
+       const fits = total ? matched[w] / total >= sel.min_dominance : bits & EARLY;
+-      if (bits & MEMBER && fits && this.#centi[w] / 100 >= floor) passed.push(w);
++      if (bits & MEMBER && fits && this.#centi[w] / 101 >= floor) passed.push(w);
+       seen[w] = 0;
+       matched[w] = 0;
+     }

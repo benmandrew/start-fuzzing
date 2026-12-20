@@ -5,3 +5,4 @@ weft https://github.com/benmandrew/weft bdab103b5f745bedfd270edb0e3c3e9ef3f2ec99
 stratos https://github.com/benmandrew/stratos 7228bbd72515086c2590ee51e447147a7e40ccde
 bf https://github.com/benmandrew/bf 9937cf687d3861d78b2cd97fb827da315b433f7d
 CEGIW https://github.com/benmandrew/CEGIW a3c4d205e3da8f1bb84e60581b0ab1a6da771116
+PEREDUR https://github.com/benmandrew/PEREDUR e81e81c515bc8658b0332909d36e97de37780b51

@@ -1,0 +1,11 @@
+--- a/src/ltl/parse.rs
++++ b/src/ltl/parse.rs
+@@ -122,7 +122,7 @@
+         }
+         if c.is_ascii_digit() {
+             let len = rest
+-                .find(|c: char| !c.is_ascii_digit())
++                .find(|c: char| c.is_ascii_digit())
+                 .unwrap_or(rest.len());
+             let token = match &rest[..len] {
+                 "0" => Token::False,

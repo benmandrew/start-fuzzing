@@ -1,0 +1,11 @@
+--- a/internal/service/markup.go
++++ b/internal/service/markup.go
+@@ -167,7 +167,7 @@
+ }
+ 
+ func (sc *scanner) afterScheme(i int) bool {
+-	return i > 0 && sc.src[i-1] == ':'
++	return i > 0 && sc.src[i-1] != ':'
+ }
+ 
+ func (sc *scanner) skipLine(i int) int {

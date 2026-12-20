@@ -1,0 +1,11 @@
+--- a/src/geom.rs
++++ b/src/geom.rs
+@@ -50,7 +50,7 @@
+ pub fn resample_with(pts: &[P], vals: &[f64], ds: f64, out: &mut Vec<P>, out_vals: &mut Vec<f64>) {
+     out_vals.clear();
+     resample_core(pts, ds, out, |seg, t| {
+-        let v = if seg + 1 < vals.len() {
++        let v = if seg + 1 <= vals.len() {
+             vals[seg] + (vals[seg + 1] - vals[seg]) * t
+         } else {
+             vals[seg]

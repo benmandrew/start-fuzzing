@@ -1,0 +1,11 @@
+--- a/clips/names.py
++++ b/clips/names.py
+@@ -59,7 +59,7 @@
+         return Parsed(None, stem.strip() or None)
+     when, start, end = found
+     before = stem[:start]
+-    after = _COUNTER.sub("", stem[end:], count=1)
++    after = _COUNTER.sub("", stem[end:], count=2)
+     rest = _strip_game(f"{before} {after}", game)
+     # ShadowPlay's instant-replay marker.
+     rest = re.sub(r"\bDVR\b", " ", rest)
