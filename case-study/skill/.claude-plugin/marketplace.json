@@ -1,0 +1,12 @@
+{
+  "name": "benmandrew-start-fuzzing",
+  "description": "A skill that gets a project from no fuzzing to one working fuzz target.",
+  "owner": { "name": "Ben M. Andrew" },
+  "plugins": [
+    {
+      "name": "start-fuzzing",
+      "source": "./",
+      "description": "Ranks the modules worth fuzzing, builds one target for the best, and runs it within limits."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+nasfmt https://github.com/benmandrew/nasfmt f208641dc9450b8dae3fcd21410d5a99b4527c48
+gawain https://github.com/benmandrew/gawain 62dd2a11c96cb9ef8f9491bd03c3daefd3a59ade
+wayfare https://github.com/benmandrew/wayfare 6964d94a9824438bb7102bfa9b72f6b04c909a01
+weft https://github.com/benmandrew/weft bdab103b5f745bedfd270edb0e3c3e9ef3f2ec99
+stratos https://github.com/benmandrew/stratos 7228bbd72515086c2590ee51e447147a7e40ccde
+bf https://github.com/benmandrew/bf 9937cf687d3861d78b2cd97fb827da315b433f7d
+CEGIW https://github.com/benmandrew/CEGIW a3c4d205e3da8f1bb84e60581b0ab1a6da771116

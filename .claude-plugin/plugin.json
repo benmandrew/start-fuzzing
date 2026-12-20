@@ -1,0 +1,10 @@
+{
+  "name": "start-fuzzing",
+  "version": "0.1.0",
+  "description": "Start fuzzing a project. Ranks the modules worth fuzzing, builds one fuzz target for the best, proves that it can find a bug, and runs it within memory and time limits.",
+  "author": { "name": "Ben M. Andrew", "url": "https://benmandrew.com" },
+  "homepage": "https://benmandrew.com/articles/you-should-be-using-fuzzing",
+  "repository": "https://github.com/benmandrew/start-fuzzing",
+  "license": "MIT",
+  "keywords": ["fuzzing", "testing", "libfuzzer", "afl", "cargo-fuzz", "atheris", "jazzer"]
+}

@@ -1,0 +1,39 @@
+# start-fuzzing
+
+A skill for coding agents that takes a project from no fuzzing to one working fuzz target.
+
+It surveys your code, ranks the subsystems where fuzzing pays most, and asks which to build. Then it writes one target, plants a bug to prove that the target can find one, and runs it within limits on time and memory. For each crash, it works out whether a real caller could cause it.
+
+It covers C, C++, Rust, Go, Python, JavaScript, and TypeScript, with pointers for other languages. "[You Should Be Using Fuzzing](https://benmandrew.com/articles/you-should-be-using-fuzzing)" explains the ideas behind it.
+
+## Install
+
+```sh
+claude plugin install start-fuzzing --marketplace benmandrew/start-fuzzing
+```
+
+That is for [Claude Code](https://claude.com/claude-code). The skill itself is plain Markdown in the open [Agent Skills](https://agentskills.io) format, and uses no features of one agent. For Codex, Gemini CLI, or another agent that reads `~/.agents/skills`, copy the folder there:
+
+```sh
+git clone https://github.com/benmandrew/start-fuzzing
+mkdir -p ~/.agents/skills
+cp -R start-fuzzing/skills/start-fuzzing ~/.agents/skills/
+```
+
+It has been tested on ten projects with Claude Code, and on one of them with [`pi`](https://github.com/earendil-works/pi) and GPT-6 Luna.
+
+## Use
+
+Ask your agent to start fuzzing the project. In Claude Code you can also run `/start-fuzzing:start-fuzzing`.
+
+It builds one target by default. Ask for more with a number, the name of a part, or "all". Run it again later and it carries on from `PROGRESS.md`, a record that it keeps beside the targets: it checks the old targets and the open bugs, then picks a part that has not been fuzzed.
+
+## Safety
+
+The skill tells the agent to read a target's whole call path before running it, to refuse code that can reach the network, credentials, or your files, and to cap every run. These are instructions to a model, so read the target yourself before you run it on anything that matters.
+
+It changes none of your existing code and opens no issues unless you agree. After a target works, it proposes assertions for the functions that the target ran, and adds only those that you accept.
+
+## Licence
+
+MIT, see [`LICENSE`](LICENSE).
