@@ -236,7 +236,9 @@ def prompt(run):
 
 def tokens(event):
     """What one line of a log says about tokens: [input, cached input, output]."""
-    message = event.get("message") or {}
+    message = event.get("message")
+    if not isinstance(message, dict):  # Some of Claude Code's own events carry a string.
+        return [0, 0, 0]
     usage = message.get("usage") or {}
     if event.get("type") == "message_end" and message.get("role") == "assistant":
         return [usage.get("input", 0) + usage.get("cacheWrite", 0), usage.get("cacheRead", 0), usage.get("output", 0)]
