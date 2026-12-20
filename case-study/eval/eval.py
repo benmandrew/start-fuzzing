@@ -26,7 +26,6 @@ import io
 import itertools
 import json
 import os
-import queue
 import random
 import re
 import shutil
@@ -115,26 +114,30 @@ def alone(project):
         yield
 
 
-def spread(work, items, name):
-    """Does the work on three pairs of processors, with the heavy projects after the others."""
-    pairs = queue.Queue()
-    for pair in ("0,1", "2,3", "4,5"):
-        pairs.put(pair)
+def spread(work, items, name, cpus=("0,1", "2,3", "4,5")):
+    """Does the work on these pairs of processors, while the memory lasts, with the heavy projects first."""
+    pairs, free, ready = list(cpus), 7.5, threading.Condition()
 
     def one(item):
-        pair = pairs.get()
+        nonlocal free
+        need = 5 if "memory" in PROJECTS[name(item)] else 2.4
+        with ready:
+            ready.wait_for(lambda: free >= need and pairs)
+            free, pair = free - need, pairs.pop()
         try:
             return work(item, pair)
         except Exception as error:
             return f"{item}: FAILED {error}"
         finally:
-            pairs.put(pair)
+            with ready:
+                free += need
+                pairs.append(pair)
+                ready.notify_all()
 
-    heavy = [i for i in items if "memory" in PROJECTS[name(i)]]
-    for group, workers in ([i for i in items if i not in heavy], 3), (heavy, 1):
-        with concurrent.futures.ThreadPoolExecutor(workers) as pool:
-            for line in pool.map(one, group):
-                print(line, flush=True)
+    order = sorted(items, key=lambda i: "memory" not in PROJECTS[name(i)])
+    with concurrent.futures.ThreadPoolExecutor(len(cpus)) as pool:
+        for done in concurrent.futures.as_completed([pool.submit(one, i) for i in order]):
+            print(done.result(), flush=True)
 
 
 def digest(folder):
@@ -384,8 +387,22 @@ def score_one(folder, cpus):
 
 
 def score():
-    todo = [p.parent for p in sorted((STATE / "runs").glob("*/run.json")) if not (p.parent / "score.json").exists()]
-    spread(score_one, todo, lambda folder: json.loads((folder / "run.json").read_text())["project"])
+    """While runs are still going, uses the processors that they do not, and leaves the heavy projects."""
+    def project(folder):
+        return json.loads((folder / "run.json").read_text())["project"]
+    planned = [r["id"] for r in json.loads((STATE / "schedule.json").read_text())]
+    tried = set()
+    while True:
+        going = any(not (STATE / "runs" / i / "run.json").exists() for i in planned)
+        todo = [p.parent for p in sorted((STATE / "runs").glob("*/run.json"))
+                if p.parent not in tried and not (p.parent / "score.json").exists()]
+        if not going:
+            return spread(score_one, todo, project)
+        todo = [f for f in todo if "memory" not in PROJECTS[project(f)]][:2]
+        tried.update(todo)
+        spread(score_one, todo, project, ("4,5", "6,7"))
+        if not todo:
+            time.sleep(30)
 
 
 def sign_flip(gains):
