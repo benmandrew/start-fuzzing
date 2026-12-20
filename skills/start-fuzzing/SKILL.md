@@ -18,7 +18,7 @@ These hold in every step, and the user's deadline does not relax them.
 3. **Fuzz only code on this machine that the user may test.** Never send generated inputs to a live service.
 4. **Keep a memory-safety crash private.** It may be exploitable. Tell the user, and do not put it in a public issue, a commit message, a CI log, or `PROGRESS.md` until they decide.
 5. **Never weaken a check to make a crash go away.** Remove a check only when you can show that it is wrong, and say so. To get past a bug you have already reported, skip its inputs as [triage.md](references/triage.md) describes.
-6. **Leave the project's own code alone** until the user agrees to the change, whether it is a fix or an assertion. Put new files in the project's usual place for fuzz targets or tests, or in a new `fuzz/` folder if it has neither.
+6. **Leave the project's own code alone** until the user agrees to the change, whether it is a fix or an assertion. Commit nothing, and open no issue or pull request, unless they ask. Put new files in the project's usual place for fuzz targets or tests, or in a new `fuzz/` folder if it has neither.
 
 ## How much to do
 
@@ -129,7 +129,7 @@ The harness sees only the function it calls. An assertion on a function deeper i
 
 1. **List every function that the target ran**, from the coverage report. Include private and `static` helpers and each pass of a longer process, which no harness calls directly.
 2. **Ask two questions of each one:** what does it need on entry, and what does it promise on exit? Write an assertion for each answer that the types do not already guarantee. If a data structure has a rule, put it on entry and exit of every function that changes the structure, so that a failure names the one that broke it. Where a function has nothing worth checking, write "none" and go on to the next. There is no limit on how many you propose.
-3. **Try them all in a temporary copy**, with the project's tests and then the target for 60 seconds. Drop any that are wrong. The project's own source does not change in this step.
+3. **Try them all in a temporary copy**, with the project's tests and then the target for 60 seconds. Drop any that are wrong, and any that a valid input could break even though the target never builds one. If one is right and fails, you have found a bug: report it, and offer the assertion together with the fix. The project's own source does not change in this step.
 4. **Record them in `PROGRESS.md`**, with one row for each assertion and one line that names the functions with none.
 
 ### 9. Report, and propose what comes next

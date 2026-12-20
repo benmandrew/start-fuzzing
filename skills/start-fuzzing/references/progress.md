@@ -32,11 +32,12 @@ Last run: 2026-12-19, commit 1a2b3c4
 | `recur.py`, `next_date` | before | `interval > 0` | accepted |
 | `recur.py`, `next_date` | after | the result is after `start` | accepted |
 | `recur.py`, `merge_rules` | before | both lists are sorted | declined, too slow |
+| `recur.py`, `expand` | after | dates are in order | open |
 
-Functions looked at: all 6 that the target ran. None worth adding in `parse_rule`, `is_leap`, `to_utc`, and `days_in`.
+Functions looked at: all 7 that the target ran. None worth adding in `parse_rule`, `is_leap`, `to_utc`, and `days_in`.
 ```
 
-List every subsystem from step 2, including those that were dropped, with the reason. Record the answer to each assertion that you propose, so that the next run does not ask again. Name the functions you looked at and found nothing for, so that it carries on with the others. Write down only what a run showed. Keep the minimised input of each open finding in `findings/`, which git must not ignore, because a record that points at an ignored file is no use on another machine. If the project is public, leave out any memory-safety finding and tell the user about it instead.
+List every subsystem from step 2, including those that were dropped, with the reason. Record the answer to each assertion that you propose: accepted, declined with the reason, "add with the fix", or open if nobody has answered. The next run asks again only about the open ones. Name the functions you looked at and found nothing for, so that it carries on with the others. Write down only what a run showed. Keep the minimised input of each open finding in `findings/`, which git must not ignore, because a record that points at an ignored file is no use on another machine. Leave out any memory-safety finding, and tell the user about it instead. They decide whether it goes in.
 
 ## When the project has been fuzzed before
 
@@ -61,8 +62,8 @@ Build on what is there. Use its build, its helpers, its run script, and its name
 
 ## Building several targets
 
-1. **Build the first one alone**, through step 7. It settles the build, the run script, the limits, and the folder layout, which the others reuse.
-2. **Take the next in the ranking**, and put each through steps 3 to 7. Every target needs its own planted bug.
+1. **Build the first one alone**, through step 8. It settles the build, the run script, the limits, and the folder layout, which the others reuse.
+2. **Take the next in the ranking**, and put each through steps 3 to 8. Every target needs its own planted bug.
 3. **If you can start subagents**, you may then give each one subsystem. Tell it the subsystem, the check, the files to copy the pattern from, and these safety rules. Let each write only its own target, corpus, and dictionary, and plant its bug in its own copy of the project. You own the shared files and the record.
 4. **Share the limits.** The caps in [limits.md](limits.md) cover all the targets together, so run no more at once than the workers it allows.
 5. **Replay each finding yourself** before you report it, then write one report that covers them all.
