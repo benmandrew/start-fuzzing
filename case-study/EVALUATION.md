@@ -100,8 +100,8 @@ The unit of the test is the project, so it has ten values. The smallest possible
 | 1. Pilot on bf, with Luna and the skill | 1 | The log gives token counts, and scoring needs no manual help |
 | 2. Evaluation | 40 | |
 
-- **Cost.** Sonnet averaged $1.11 a run at API prices in the case study. The PEREDUR run of 20 December, on the current skill, cost $2.34, and about 13% of that was step 8. The 20 Sonnet runs therefore come to between $22 and $47 of subscription use. The price of Luna is not known yet, so work it out from the pilot.
-- **Cap.** Each Sonnet run stops at $4.68, which is twice the PEREDUR run. Set Luna's cap in the same way from the pilot. Score what a stopped run has made.
-- **If the harness or the network fails,** run it again once, and record that. Never repeat a run because its result is poor.
+- **Cost.** Sonnet averaged $1.11 a run at API prices in the case study. The PEREDUR run of 20 December, on the current skill, cost $2.34, and about 13% of that was step 8. The 20 Sonnet runs therefore come to between $22 and $47 of subscription use. The Luna pilot used 2.11 million tokens, 94% of them cached, so its 20 runs come to about 42 million. Its price is not known, so the article should give tokens for Luna.
+- **Cap.** Each Sonnet run stops at $4.68, which is twice the PEREDUR run. Each Luna run stops at 6.4 million tokens, which is three times the pilot, because bf is smaller than most of the ten projects. Either kind stops after 60 minutes. Score what a stopped run has made.
+- **If the harness or the network fails,** run it again, and keep the failed log. `eval.py` does this, and stops so that somebody can look. Never repeat a run because its result is poor.
 - **Do not look at scores** until the last run has ended.
 - **Freeze the skill** before stage 1. A later change to it needs a new evaluation.

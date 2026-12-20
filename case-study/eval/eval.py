@@ -13,8 +13,9 @@
   eval.py fake PROJECT TARGET   in place of a run, use a target from tests/, to test the scorer
 
 Everything but the faults goes in state/, or in the folder that EVAL_STATE names.
-`run claude` reads CLAUDE_CODE_OAUTH_TOKEN, from `claude setup-token`. `run pi` takes the
-key that pi itself uses, unless NEBULAONE_API_KEY is set.
+`run claude` takes the token that `claude setup-token` makes from the macOS keychain, where
+`security add-generic-password -U -a "$USER" -s start-fuzzing-eval -w` puts it. `run pi`
+takes the key that pi itself uses.
 """
 
 import concurrent.futures
@@ -45,10 +46,11 @@ ROUNDS, FAULT_COUNT, SECONDS, SEED = 1, 10, int(os.environ.get("EVAL_SECONDS", 6
 # A run that reaches a limit is stopped, and what it made is scored.
 MAX_MINUTES = 60
 MAX_USD = os.environ.get("EVAL_MAX_USD", "4.68")
-MAX_TOKENS = int(os.environ.get("EVAL_MAX_TOKENS", 12_000_000))
+MAX_TOKENS = int(os.environ.get("EVAL_MAX_TOKENS", 6_400_000))
 HARNESSES = {
     "claude": {
         "key": "CLAUDE_CODE_OAUTH_TOKEN",
+        "secret": ["security", "find-generic-password", "-s", "start-fuzzing-eval", "-w"],
         "cpus": "0,1",
         "load": "/start-fuzzing:start-fuzzing ",
         "command": ["claude", "--print", "--model", "claude-sonnet-5-5", "--setting-sources", "project",
@@ -58,6 +60,7 @@ HARNESSES = {
     },
     "pi": {
         "key": "NEBULAONE_API_KEY",
+        "secret": ["pi", "auth", "print-api-key", "--provider", "nebulaone"],
         "cpus": "2,3",
         "load": "/skill:start-fuzzing ",
         "command": ["pi", "--print", "--mode", "json", "--model", "nebulaone/gpt-6-luna", "--no-session",
@@ -240,19 +243,28 @@ def tokens(event):
     return [0, 0, 0]
 
 
+def broken(result, last, stopped):
+    """Why the harness failed, if it did: a usage limit, a refused login, or the network."""
+    if stopped:
+        return None
+    if result.get("is_error") and result.get("subtype") != "error_max_budget_usd":
+        return str(result.get("result") or result.get("subtype"))
+    return last.get("errorMessage") or "an error" if last.get("stopReason") == "error" else None
+
+
 def do(run):
     """One agent run. Saves its log, its files, and what it cost."""
     harness, out = HARNESSES[run["harness"]], STATE / "runs" / run["id"]
     if digest(STATE / "skill") != (STATE / "skill.sha256").read_text():
         sys.exit("the frozen skill has changed")
-    secret = os.environ.get(harness["key"], "") if harness["key"] else ""
-    if run["harness"] == "pi" and not secret:
-        secret = sh("pi", "auth", "print-api-key", "--provider", "nebulaone", capture_output=True, text=True).stdout.strip()
-    if harness["key"] and not secret:
-        sys.exit(f"set {harness['key']} first")
+    secret = ""
+    if harness["key"]:
+        secret = subprocess.run(harness["secret"], capture_output=True, text=True).stdout.strip()
+        if not secret:
+            sys.exit(f"no secret for {run['harness']}: see the top of this file")
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
-    used, result, stopped = [0, 0, 0], {}, None
+    used, result, last, stopped = [0, 0, 0], {}, {}, None
     with alone(run["project"]), Container(run["id"], run["project"], harness["cpus"]) as box:
         box.put(STATE / "projects" / run["project"], "/work")
         if run["arm"] == "skill":
@@ -289,10 +301,21 @@ def do(run):
                 used = [a + b for a, b in zip(used, tokens(event))]
                 if event.get("type") == "result":
                     result = event
+                if event.get("type") == "message_end" and event["message"].get("role") == "assistant":
+                    last = event["message"]
                 if sum(used) > MAX_TOKENS:
                     stop("tokens")
             status = agent.wait()
             timer.cancel()
+        why = broken(result, last, stopped)
+        if run["harness"] == "claude" and not result and not stopped:
+            why = "no result"
+        if why:
+            # Keeps the log, and leaves the run to be done again.
+            failed = STATE / "failed" / f"{run['id']}-{int(start)}"
+            failed.parent.mkdir(exist_ok=True)
+            out.rename(failed)
+            sys.exit(f"{run['id']}: the harness failed: {why[:300]}")
         usage = result.get("usage") or {}
         if usage:
             used = [usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0),
