@@ -32,7 +32,7 @@ GOMEMLIMIT=1GiB go test -run='^$' -fuzz='^FuzzParse$' -fuzztime=60s \
 - **Dependencies are instrumented too**, with no setting to exclude them.
 - **Always set `-fuzzminimizetime`.** By default, Go spends up to 60 s shrinking each new input, and shows `0/sec` while it does. On a toy, a 25 s run stalled at 9 s and passed. With `200x`, it found the bug in 2.3 s.
 - **Watch the rate.** If it still shows `0/sec`, the code hangs on some input.
-- **The corpus** lives in Go's cache, under `go env GOCACHE`, and stays between runs. Set `GOCACHE` to a new folder to start from nothing, as step 5 of the skill asks.
+- **The corpus** lives in Go's cache, under `go env GOCACHE`, and stays between runs. Step 5 of the skill asks for an empty corpus, and Go always runs the `f.Add` seeds and `testdata/fuzz/`. So put the `f.Add` loop inside `if os.Getenv("FUZZ_NO_SEEDS") == ""`, delete `testdata/fuzz/FuzzParse` from the temporary copy, and run there with `FUZZ_NO_SEEDS=1` and `GOCACHE` set to a new folder. Go prints `warning: starting with empty corpus` when it worked.
 - **Goroutines**: wait for every one before the function returns. Add `-race` for shared state.
 
 Coverage guidance needs amd64 or arm64.

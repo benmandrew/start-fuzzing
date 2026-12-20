@@ -50,6 +50,6 @@ Fuzz end to end when the program is small and quick, when the bugs you want live
 The logic may be tangled with drawing, files, or a framework. In order of preference:
 
 1. Build the surrounding object in memory once, and reuse or reset it for each input.
-2. Reach an internal function through the language's test access, such as a test module, `#[cfg(fuzzing)]`, or including the source file.
+2. Reach an internal function through the language's test access, such as a test module, or by including the source file.
 3. Replace the outside world with a fake that the project's tests already use.
-4. Show the user the function that you would pull out, and ask before you change their code.
+4. Show the user the function that you would pull out, or expose behind `#[cfg(fuzzing)]`, and ask before you change their code.

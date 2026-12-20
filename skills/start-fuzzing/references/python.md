@@ -1,6 +1,6 @@
 # Python
 
-Use [Atheris](https://github.com/google/atheris), which supports Python 3.11 to 3.14 on Linux and macOS.
+Use [Atheris](https://github.com/google/atheris), which runs on Linux and macOS. Version 3.1.0 has ready-made wheels only for Python 3.12 to 3.14 on x86-64 Linux. Elsewhere pip builds 3.0.0, which refuses to start on Python 3.14, so use 3.12 or 3.13.
 
 ```sh
 pip install atheris

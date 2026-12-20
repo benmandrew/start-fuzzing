@@ -21,12 +21,12 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
 ```sh
 clang -g -O1 -fsanitize=fuzzer,address,undefined \
     -fno-sanitize-recover=all -o fuzz_parse fuzz_parse.c parse.c
-mkdir -p corpus crashes
+mkdir -p corpus crashes seeds
 ./fuzz_parse -max_total_time=60 -rss_limit_mb=1024 -timeout=5 \
     -artifact_prefix=crashes/ -max_len=256 -dict=parse.dict corpus/ seeds/
 ```
 
-New inputs go to the first folder. Crashes go to the folder in `-artifact_prefix`, whose final slash matters.
+New inputs go to the first folder. Crashes go to the folder in `-artifact_prefix`, whose final slash matters. libFuzzer exits at once if a folder or the dictionary is missing, so leave out `-dict` until you have written one.
 
 - **Copy the input** into a block of exactly its size. AddressSanitizer then sees a read one byte past the end.
 - **A zero byte** ends a C string early, so the check and the code can disagree about the length. Skip inputs that hold one, unless callers can send them.
