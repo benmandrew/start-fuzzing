@@ -33,6 +33,7 @@ Each bug was reproduced again on a clean clone, away from the agent's own target
 
 - **All seven projects had been used in earlier trials.** Those trials had already found some of these bugs, such as `[-<+>]` in bf. No run could read their results. bf, stratos, and CEGIW shaped the skill while it was being written. The other four gave it only general advice. One piece, to compare the output with the input, came from a trial of nasfmt with another model. The three earlier runs on nasfmt with Claude had done that without being told.
 - **One CEGIW bug was already known.** `!p R[1,2] (p R[0,0] p)`, where the lower bound is added twice, had been fixed on 23 August 2026 in a commit that had not yet been pushed. The run saw only the public code, and found it again.
+- **The skill has changed since these runs.** The main change is a step that proposes assertions for the project's own code. `SKILL=.. ./run.sh NAME WORKDIR`, from this repository's `case-study` folder, tries the current version.
 - **This is one run each.** A model's runs differ. Earlier trials on wayfare chose other parts and found other bugs.
 - **bf and stratos already had fuzz tests**, which pass at these commits.
 - **Four of the six nasfmt bugs that the fuzzer found first only affect layout.** Its agent calls one of them, `struc rest`, contrived. The other two, `MyLoop:` and `push[V]`, come from the same step, which puts the first word of a line in lower case.

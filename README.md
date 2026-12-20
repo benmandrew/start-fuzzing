@@ -20,7 +20,7 @@ mkdir -p ~/.agents/skills
 cp -R start-fuzzing/skills/start-fuzzing ~/.agents/skills/
 ```
 
-It has been tested on ten projects with Claude Code, and on one of them with [`pi`](https://github.com/earendil-works/pi) and GPT-6 Luna.
+It has been tested on ten projects with Claude Code, and on one of them with [`pi`](https://github.com/earendil-works/pi) and GPT-6 Luna. The reports from one run on each of seven projects are in [`case-study/results`](case-study/results/README.md).
 
 ## Use
 
