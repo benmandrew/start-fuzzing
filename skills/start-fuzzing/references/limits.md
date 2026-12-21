@@ -30,6 +30,14 @@ When Linux runs out of memory, it kills a process of its own choosing, which may
 
 Use at most half the cores on a machine that someone is using, under `nice`. Check that `workers * memory limit` fits in free memory, not in total memory.
 
+Start one worker until the target passes step 5. Then:
+
+| Tool | Four workers | Notes |
+| --- | --- | --- |
+| libFuzzer, cargo-fuzz | `-fork=4` (after `--` for cargo-fuzz) | The workers share one corpus. `-timeout` and `-rss_limit_mb` hold for each worker, and `-max_total_time` for the whole run. The run stops at the first crash unless you add `-ignore_crashes=1`. |
+| AFL++ | `afl-fuzz -M main ...`, then `afl-fuzz -S w1 ...` to `-S w3`, all with the same `-o` | Each is a process of its own, so start each with its own limits. Give CmpLog (`-c`) to one or two of them, not all. |
+| Go | `-parallel=4` | **It uses every core when you leave it out.** Always set it. |
+
 ## Disk
 
 - A corpus shared by many workers grows fast. Merge it after each run (see [coverage.md](coverage.md)).
