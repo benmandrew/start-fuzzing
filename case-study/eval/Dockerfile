@@ -36,8 +36,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN pip install --no-cache-dir fastapi==0.136.3 httpx jinja2==3.1.5 sqlmodel==0.0.38 \
         uvicorn==0.40.0 'duckdb>=1.1,<2' numpy pyarrow requests
 
-RUN npm install -g @anthropic-ai/claude-code@2.1.353 \
-        @earendil-works/pi-coding-agent@1.10.0 @jazzer.js/core@4.0.0
+RUN npm install -g @anthropic-ai/claude-code@2.1.353 @earendil-works/pi-coding-agent@1.10.0
+# Not global: Jazzer.js 4.0.0 finds its bug detectors only when npm puts them beside
+# @jazzer.js/core, which a global install does not do.
+# https://github.com/CodeIntelligenceTesting/jazzer.js/issues/932
+RUN npm install --prefix /opt/jazzer --no-audit --no-fund @jazzer.js/core@4.0.0
+ENV PATH=/opt/jazzer/node_modules/.bin:$PATH
 
 # What the scoring script needs.
 RUN apt-get update && apt-get install -y --no-install-recommends patch rsync \
