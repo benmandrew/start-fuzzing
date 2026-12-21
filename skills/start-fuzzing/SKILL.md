@@ -125,12 +125,7 @@ Never report an unconfirmed crash as a bug.
 
 ### 8. Find assertions for the project's own code
 
-The harness sees only the function it calls. An assertion on a function deeper inside catches a wrong value where it first appears, and goes on working in the project's tests. Read [checks.md](references/checks.md) now, because it says which assertions are worth having. Then:
-
-1. **List every function that the target ran**, from the coverage report that [coverage-report.md](references/coverage-report.md) shows how to make. Include private and `static` helpers and each pass of a longer process, which no harness calls directly.
-2. **Ask two questions of each one:** what does it need on entry, and what does it promise on exit? Write an assertion for each answer that the types do not already guarantee. If a data structure has a rule, put it on entry and exit of every function that changes the structure, so that a failure names the one that broke it. Where a function has nothing worth checking, write "none" and go on to the next. There is no limit on how many you propose.
-3. **Try them all in a temporary copy**, with the project's tests and then the target for 60 seconds. Drop any that are wrong, and any that a valid input could break even though the target never builds one. If one is right and fails, you have found a bug: report it, and offer the assertion together with the fix. The project's own source does not change in this step.
-4. **Record them in `PROGRESS.md`**, with one row for each assertion and one line that names the functions with none.
+The harness sees only the function it calls. An assertion on a function deeper inside catches a wrong value where it first appears, and goes on working in the project's tests. Follow [assertions.md](references/assertions.md): list every function that the target ran, ask what each needs on entry and promises on exit, try the assertions in a temporary copy, and record them in `PROGRESS.md`. The project's own source does not change in this step.
 
 ### 9. Report, and propose what comes next
 
