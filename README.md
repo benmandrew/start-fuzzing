@@ -20,7 +20,7 @@ mkdir -p ~/.agents/skills
 cp -R start-fuzzing/skills/start-fuzzing ~/.agents/skills/
 ```
 
-Earlier versions have been tested on ten projects with Claude Code, and on one of them with [`pi`](https://github.com/earendil-works/pi) and GPT-6 Luna. The step that proposes assertions has been tried on two of the ten. The reports from one run on each of seven are in [`case-study/results`](case-study/results/README.md).
+The version at tag `eval-2026-12` was evaluated on ten projects, with and without the skill, in Claude Code with Claude Sonnet 5.5 and in [`pi`](https://github.com/earendil-works/pi) with GPT-6 Luna. [`case-study/EVALUATION.md`](case-study/EVALUATION.md) gives the plan, and [`case-study/eval/results`](case-study/eval/results) the scores.
 
 ## Use
 
