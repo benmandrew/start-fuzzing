@@ -36,6 +36,6 @@ cargo +nightly fuzz run parse -- -max_total_time=60 -rss_limit_mb=1024 \
 - **No `unsafe` in the crate or its dependencies**: `--sanitizer none` runs faster.
 - **Dependencies are instrumented too**, because cargo-fuzz sets its flags for every crate. Call your own code below the dependency where you can.
 
-Minimise with `cargo fuzz tmin parse <crash>`, shrink the corpus with `cargo fuzz cmin parse`, and see coverage as [coverage.md](coverage.md#getting-the-report) describes.
+Minimise with `cargo fuzz tmin parse <crash>`, shrink the corpus with `cargo fuzz cmin parse`, and see coverage as [coverage-report.md](coverage-report.md) describes.
 
 A project that uses `proptest` can keep its properties there for every test run, and call the same check from a fuzz target.
