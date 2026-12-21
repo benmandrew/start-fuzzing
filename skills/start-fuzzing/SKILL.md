@@ -13,7 +13,7 @@ A fuzzer runs the code on many generated inputs, keeps those that reach new code
 
 These hold in every step, and the user's deadline does not relax them.
 
-1. **Read the whole call path before you run a target.** The fuzzer will reach every branch, including the one that deletes files. Do not fuzz code that can reach the network, credentials, a database, a shell, or files outside a temporary folder. Stub that part, or choose another part.
+1. **Read the target's whole call path before you run it.** The fuzzer will reach every branch, including the one that deletes files. Do not fuzz code that can reach the network, credentials, a database, a shell, or files outside a temporary folder. Stub that part, or choose another part.
 2. **Cap every run** in time, memory, and workers. Start with one worker, 60 seconds, and 1 GB. Check free memory before you add workers, because the limits are per worker. [limits.md](references/limits.md) has the settings.
 3. **Fuzz only code on this machine that the user may test.** Never send generated inputs to a live service.
 4. **Keep a memory-safety crash private.** It may be exploitable. Tell the user, and do not put it in a public issue, a commit message, a CI log, or `PROGRESS.md` until they decide.
@@ -31,6 +31,8 @@ If the project has fuzz targets already, this run should cover new ground. Read 
 ### 1. Survey
 
 Find the languages, the build system, how the tests run, and any fuzzing that exists already (`fuzz/`, `LLVMFuzzerTestOneInput`, `func Fuzz`, `fuzz_target!`, `atheris`, `jazzer`, `proptest`, `hypothesis`, `fast-check`). If there is some, note which parts it covers and what it checks there, and whether it still builds. Look for a `PROGRESS.md` from an earlier run.
+
+Read only what you need, because everything you read stays in the context for the rest of the run. Find things with `git ls-files`, `wc -l`, and `grep -n`, then read a function by its line range. Never print a build file or a source file of more than about 200 lines whole, and cut long command output with `head` or `tail`. Read whole call paths only for the subsystem chosen in step 2.
 
 Check that the build works and the tests pass before you add anything. If either fails, or there are no tests, say so in the report. Carry on with the parts that still build, and compile the target by hand if you must.
 
@@ -57,7 +59,7 @@ Look at two groups. Code that takes outside input: parsers, decoders, serialiser
 
 Add the scores. Break a tie in favour of the one with more past fixes (`git log --oneline -i --grep=fix -- <path>`), then the one that is easier to call. If the two groups both have a candidate, show at least one of each.
 
-The scores follow the evidence. Code that nobody has fuzzed gives up its old bugs first, and each new bug after that costs more than the last. Across 1,600 crashes in OSS-Fuzz, size and complexity pointed to the faulty function better than recent changes did ([sources](#sources)). Read the existing tests before you score Untested, and say which promises they miss.
+Search the existing tests for each subsystem's functions before you score Untested, and say which promises they miss.
 
 Show the user the table with a file path, the evidence, the check in one sentence, and what you dropped and why. Show the best six if there are more, and name the rest. Recommend one, which may be a better version of an existing target. Then **stop and ask which to build**, unless they have already named a part or told you to go ahead.
 
