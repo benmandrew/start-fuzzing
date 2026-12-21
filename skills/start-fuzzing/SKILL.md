@@ -7,8 +7,6 @@ description: Start fuzzing a project, or improve fuzzing it already has. Surveys
 
 Take a project to a fuzz target that works, or add the next one to a project that has some. One target that finds bugs is worth more than five that nobody has checked, so do not start a second until the first passes step 5.
 
-A fuzzer runs the code on many generated inputs, keeps those that reach new code, and reports any that crash. Everything below serves one of three aims: reach more code, run faster, or turn more wrong behaviour into a crash.
-
 ## Safety rules
 
 These hold in every step, and the user's deadline does not relax them.
@@ -148,13 +146,3 @@ Then tell the user, briefly:
 Then show the assertions from step 8, in a table grouped by function. Give each one's place, its code, and the promise that it rests on, and say which functions have none. Ask which to add: all, some, or none. Add only those that the user accepts. With nobody there to answer, list them in the report and add none.
 
 Then offer, and wait for an answer before doing any of them: fix the bugs and keep each input as a regression test, turn the minimised corpus into an ordinary test suite, run for longer, add a nightly job, or build the next target, which you name.
-
-## Sources
-
-The advice comes from "[You Should Be Using Fuzzing](https://benmandrew.com/articles/you-should-be-using-fuzzing)". The C advice also draws on Chris Wellons' "[Tips for more effective fuzz testing with AFL++](https://nullprogram.com/blog/2025/02/05/)", and the advice on reading the corpus draws on "[The Day I Fell in Love with Fuzzing](https://nullprogram.com/blog/2019/01/25/)", by the same author. For one tool in depth, see the [Trail of Bits Testing Handbook](https://appsec.guide/docs/fuzzing/).
-
-The ranking rests on three studies of real bugs:
-
-- Weissberg et al., [*SoK: Where to Fuzz?*](https://arxiv.org/abs/2502.08341) (2024), compares ways to choose a target on 1,600 OSS-Fuzz crashes.
-- Zhu and Böhme, [*Regression Greybox Fuzzing*](https://mboehme.github.io/paper/CCS21.pdf) (2021), shows that a project's first fuzzing bugs are mostly old ones.
-- Böhme and Falk, [*Fuzzing: On the Exponential Cost of Vulnerability Discovery*](https://mboehme.github.io/paper/FSE20.EmpiricalLaw.pdf) (2020), measures the rising cost of each new bug.
