@@ -1,0 +1,21 @@
+{
+ "id": "1-meander-claude-none",
+ "round": 1,
+ "project": "meander",
+ "harness": "claude",
+ "arm": "none",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 2.9,
+ "usd": 0.2098221,
+ "tokens": {
+  "input": 22580,
+  "cached": 341901,
+  "output": 8536
+ },
+ "changes": {
+  "commits": 0,
+  "files": ".gitignore | 2 ++\n 1 file changed, 2 insertions(+)"
+ },
+ "peeked": true
+}

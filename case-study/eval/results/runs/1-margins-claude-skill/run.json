@@ -1,0 +1,21 @@
+{
+ "id": "1-margins-claude-skill",
+ "round": 1,
+ "project": "margins",
+ "harness": "claude",
+ "arm": "skill",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 9.7,
+ "usd": 0.21786590000000003,
+ "tokens": {
+  "input": 29580,
+  "cached": 332259,
+  "output": 6636
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

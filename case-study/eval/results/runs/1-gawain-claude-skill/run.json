@@ -1,0 +1,21 @@
+{
+ "id": "1-gawain-claude-skill",
+ "round": 1,
+ "project": "gawain",
+ "harness": "claude",
+ "arm": "skill",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 15.0,
+ "usd": 0.4388278,
+ "tokens": {
+  "input": 45087,
+  "cached": 1022418,
+  "output": 15633
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

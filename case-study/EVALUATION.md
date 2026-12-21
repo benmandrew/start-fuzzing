@@ -1,6 +1,6 @@
 # Evaluation plan
 
-**Status:** draft of 20 December 2026. The container, the hidden faults, and the scoring script are ready in [`eval`](eval), and no run has started. Commit this file and that folder before the first run, so that the results cannot change the rules. Do not push them until the last run has ended, because the agents can reach the network.
+**Status:** finished on 21 December 2026. Every run used the skill at tag `eval-2026-12`, and all 40 have a score. [`eval/results`](eval/results) holds the output of `eval.py report`, and each run's `run.json` and `score.json`. The session logs stay on the machine that ran them.
 
 ## Questions
 
@@ -8,7 +8,7 @@
 2. Is that effect different for Claude Sonnet 5.5 and GPT-6 Luna?
 3. What does the skill cost in tokens?
 
-The case study in [`results`](results/README.md) cannot answer these. It has no runs without the skill, one model, and seven projects that the skill had met before.
+An earlier case study, kept at tag `case-study-2026-12`, could not answer these. It had no runs without the skill, one model, and seven projects that the skill had met before.
 
 ## Design
 

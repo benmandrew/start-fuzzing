@@ -1,0 +1,21 @@
+{
+ "id": "1-distortion-claude-none",
+ "round": 1,
+ "project": "distortion",
+ "harness": "claude",
+ "arm": "none",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 9.5,
+ "usd": 0.3777516,
+ "tokens": {
+  "input": 50027,
+  "cached": 693916,
+  "output": 10832
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

@@ -1,0 +1,21 @@
+{
+ "id": "1-clips-pi-skill",
+ "round": 1,
+ "project": "clips",
+ "harness": "pi",
+ "arm": "skill",
+ "status": 0,
+ "stopped": null,
+ "minutes": 5.4,
+ "usd": null,
+ "tokens": {
+  "input": 64231,
+  "cached": 1295920,
+  "output": 21470
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

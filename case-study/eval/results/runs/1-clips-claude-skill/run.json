@@ -1,0 +1,21 @@
+{
+ "id": "1-clips-claude-skill",
+ "round": 1,
+ "project": "clips",
+ "harness": "claude",
+ "arm": "skill",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 5.5,
+ "usd": 0.20092099999999996,
+ "tokens": {
+  "input": 24766,
+  "cached": 272730,
+  "output": 7462
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

@@ -1,0 +1,21 @@
+{
+ "id": "1-weft-claude-skill",
+ "round": 1,
+ "project": "weft",
+ "harness": "claude",
+ "arm": "skill",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 3.0,
+ "usd": 0.3353,
+ "tokens": {
+  "input": 44880,
+  "cached": 417260,
+  "output": 11409
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

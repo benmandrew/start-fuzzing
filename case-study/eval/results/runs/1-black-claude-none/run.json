@@ -1,0 +1,21 @@
+{
+ "id": "1-black-claude-none",
+ "round": 1,
+ "project": "black",
+ "harness": "claude",
+ "arm": "none",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 14.7,
+ "usd": 0.2476695,
+ "tokens": {
+  "input": 25267,
+  "cached": 628755,
+  "output": 8381
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

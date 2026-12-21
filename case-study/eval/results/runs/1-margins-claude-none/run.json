@@ -1,0 +1,21 @@
+{
+ "id": "1-margins-claude-none",
+ "round": 1,
+ "project": "margins",
+ "harness": "claude",
+ "arm": "none",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 3.3,
+ "usd": 0.2123414,
+ "tokens": {
+  "input": 22108,
+  "cached": 278394,
+  "output": 9611
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

@@ -1,0 +1,21 @@
+{
+ "id": "1-distortion-claude-skill",
+ "round": 1,
+ "project": "distortion",
+ "harness": "claude",
+ "arm": "skill",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 8.3,
+ "usd": 0.45008930000000014,
+ "tokens": {
+  "input": 52144,
+  "cached": 1173853,
+  "output": 12422
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

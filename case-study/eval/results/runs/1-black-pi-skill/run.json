@@ -1,0 +1,21 @@
+{
+ "id": "1-black-pi-skill",
+ "round": 1,
+ "project": "black",
+ "harness": "pi",
+ "arm": "skill",
+ "status": 0,
+ "stopped": null,
+ "minutes": 31.3,
+ "usd": null,
+ "tokens": {
+  "input": 185005,
+  "cached": 4805744,
+  "output": 40815
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

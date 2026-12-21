@@ -1,0 +1,29 @@
+project     harness                    none                 skill    gain
+distortion  claude                     0.70                  0.90   +0.20
+distortion  pi                         0.60                  0.70   +0.10
+dtlsr       claude                     0.50                  1.00   +0.50
+dtlsr       pi                         0.10                  0.50   +0.40
+typdiff     claude                     0.40                  0.50   +0.10
+typdiff     pi                         0.10                  0.60   +0.50
+meander     claude                     0.60                  1.00   +0.40
+meander     pi                         0.20                  0.70   +0.50
+clips       claude                     0.11                  0.67   +0.56
+clips       pi                         0.44                  0.33   -0.11
+black       claude                     0.30                  0.60   +0.30
+black       pi                         0.30                  0.60   +0.30
+margins     claude                     0.10                  0.10   +0.00
+margins     pi                         0.20                  0.10   -0.10
+weft        claude                     0.90                  0.90   +0.00
+weft        pi                         0.00                  1.00   +1.00
+gawain      claude                     0.50                  0.40   -0.10
+gawain      pi                         0.10                  0.20   +0.10
+wayfare     claude                     0.60                  0.60   +0.00
+wayfare     pi                         0.60                  0.60   +0.00
+
+mean gain +0.232 on 10 projects, sign-flip p = 0.0156
+claude: mean gain +0.196
+  none       552,852 tokens a run, $0.28
+  skill      936,102 tokens a run, $0.40
+pi: mean gain +0.269
+  none       666,227 tokens a run, $0.00
+  skill    3,364,753 tokens a run, $0.00

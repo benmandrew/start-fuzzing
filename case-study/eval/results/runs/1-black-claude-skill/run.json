@@ -1,0 +1,21 @@
+{
+ "id": "1-black-claude-skill",
+ "round": 1,
+ "project": "black",
+ "harness": "claude",
+ "arm": "skill",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 17.8,
+ "usd": 0.7583346000000004,
+ "tokens": {
+  "input": 65347,
+  "cached": 2565706,
+  "output": 24056
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

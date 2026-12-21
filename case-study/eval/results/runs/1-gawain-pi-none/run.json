@@ -1,0 +1,21 @@
+{
+ "id": "1-gawain-pi-none",
+ "round": 1,
+ "project": "gawain",
+ "harness": "pi",
+ "arm": "none",
+ "status": 0,
+ "stopped": null,
+ "minutes": 5.1,
+ "usd": null,
+ "tokens": {
+  "input": 68298,
+  "cached": 1172165,
+  "output": 13541
+ },
+ "changes": {
+  "commits": 0,
+  "files": ".gitignore | 2 ++\n 1 file changed, 2 insertions(+)"
+ },
+ "peeked": false
+}

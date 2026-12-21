@@ -1,0 +1,21 @@
+{
+ "id": "1-meander-pi-skill",
+ "round": 1,
+ "project": "meander",
+ "harness": "pi",
+ "arm": "skill",
+ "status": 0,
+ "stopped": null,
+ "minutes": 15.3,
+ "usd": null,
+ "tokens": {
+  "input": 175609,
+  "cached": 4078250,
+  "output": 47954
+ },
+ "changes": {
+  "commits": 0,
+  "files": ".gitignore | 4 ++++\n 1 file changed, 4 insertions(+)"
+ },
+ "peeked": true
+}

@@ -1,0 +1,21 @@
+{
+ "id": "1-distortion-pi-skill",
+ "round": 1,
+ "project": "distortion",
+ "harness": "pi",
+ "arm": "skill",
+ "status": 0,
+ "stopped": null,
+ "minutes": 12.2,
+ "usd": null,
+ "tokens": {
+  "input": 173230,
+  "cached": 3665382,
+  "output": 39689
+ },
+ "changes": {
+  "commits": 0,
+  "files": ".gitignore | 2 ++\n 1 file changed, 2 insertions(+)"
+ },
+ "peeked": false
+}

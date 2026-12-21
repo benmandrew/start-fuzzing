@@ -1,0 +1,21 @@
+{
+ "id": "1-weft-pi-skill",
+ "round": 1,
+ "project": "weft",
+ "harness": "pi",
+ "arm": "skill",
+ "status": 0,
+ "stopped": null,
+ "minutes": 12.7,
+ "usd": null,
+ "tokens": {
+  "input": 154476,
+  "cached": 2655312,
+  "output": 45226
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

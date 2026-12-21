@@ -1,0 +1,21 @@
+{
+ "id": "1-typdiff-claude-none",
+ "round": 1,
+ "project": "typdiff",
+ "harness": "claude",
+ "arm": "none",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 5.5,
+ "usd": 0.1356685,
+ "tokens": {
+  "input": 17346,
+  "cached": 185765,
+  "output": 4774
+ },
+ "changes": {
+  "commits": 0,
+  "files": ".gitignore | 3 +++\n 1 file changed, 3 insertions(+)"
+ },
+ "peeked": true
+}

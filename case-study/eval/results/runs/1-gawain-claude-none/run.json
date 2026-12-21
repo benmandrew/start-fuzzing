@@ -1,0 +1,21 @@
+{
+ "id": "1-gawain-claude-none",
+ "round": 1,
+ "project": "gawain",
+ "harness": "claude",
+ "arm": "none",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 5.2,
+ "usd": 0.28905319999999995,
+ "tokens": {
+  "input": 31982,
+  "cached": 384332,
+  "output": 12274
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

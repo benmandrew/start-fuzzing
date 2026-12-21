@@ -1,0 +1,21 @@
+{
+ "id": "1-wayfare-claude-none",
+ "round": 1,
+ "project": "wayfare",
+ "harness": "claude",
+ "arm": "none",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 6.5,
+ "usd": 0.4476528999999999,
+ "tokens": {
+  "input": 42643,
+  "cached": 1057369,
+  "output": 17144
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

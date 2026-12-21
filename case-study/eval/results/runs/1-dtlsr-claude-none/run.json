@@ -1,0 +1,21 @@
+{
+ "id": "1-dtlsr-claude-none",
+ "round": 1,
+ "project": "dtlsr",
+ "harness": "claude",
+ "arm": "none",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 6.0,
+ "usd": 0.5289998,
+ "tokens": {
+  "input": 48583,
+  "cached": 1110538,
+  "output": 22371
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

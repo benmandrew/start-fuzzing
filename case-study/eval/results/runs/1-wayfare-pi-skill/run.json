@@ -1,0 +1,21 @@
+{
+ "id": "1-wayfare-pi-skill",
+ "round": 1,
+ "project": "wayfare",
+ "harness": "pi",
+ "arm": "skill",
+ "status": 0,
+ "stopped": null,
+ "minutes": 10.7,
+ "usd": null,
+ "tokens": {
+  "input": 146437,
+  "cached": 2519537,
+  "output": 35503
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

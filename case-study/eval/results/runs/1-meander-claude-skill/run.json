@@ -1,0 +1,21 @@
+{
+ "id": "1-meander-claude-skill",
+ "round": 1,
+ "project": "meander",
+ "harness": "claude",
+ "arm": "skill",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 7.9,
+ "usd": 0.2668423,
+ "tokens": {
+  "input": 31146,
+  "cached": 385723,
+  "output": 10373
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": true
+}

@@ -1,0 +1,21 @@
+{
+ "id": "1-typdiff-claude-skill",
+ "round": 1,
+ "project": "typdiff",
+ "harness": "claude",
+ "arm": "skill",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 10.3,
+ "usd": 0.31715829999999995,
+ "tokens": {
+  "input": 37743,
+  "cached": 613463,
+  "output": 10490
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": true
+}

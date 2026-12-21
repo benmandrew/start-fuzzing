@@ -1,0 +1,21 @@
+{
+ "id": "1-gawain-pi-skill",
+ "round": 1,
+ "project": "gawain",
+ "harness": "pi",
+ "arm": "skill",
+ "status": 0,
+ "stopped": null,
+ "minutes": 13.2,
+ "usd": null,
+ "tokens": {
+  "input": 169147,
+  "cached": 3226750,
+  "output": 27745
+ },
+ "changes": {
+  "commits": 0,
+  "files": ".gitignore | 3 +++\n 1 file changed, 3 insertions(+)"
+ },
+ "peeked": false
+}

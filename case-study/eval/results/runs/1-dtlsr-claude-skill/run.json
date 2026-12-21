@@ -1,0 +1,21 @@
+{
+ "id": "1-dtlsr-claude-skill",
+ "round": 1,
+ "project": "dtlsr",
+ "harness": "claude",
+ "arm": "skill",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 12.7,
+ "usd": 0.6500201000000001,
+ "tokens": {
+  "input": 60864,
+  "cached": 1496161,
+  "output": 25704
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}

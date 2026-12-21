@@ -1,0 +1,21 @@
+{
+ "id": "1-wayfare-claude-skill",
+ "round": 1,
+ "project": "wayfare",
+ "harness": "claude",
+ "arm": "skill",
+ "status": 0,
+ "stopped": "success",
+ "minutes": 3.1,
+ "usd": 0.3275396,
+ "tokens": {
+  "input": 41858,
+  "cached": 512956,
+  "output": 10886
+ },
+ "changes": {
+  "commits": 0,
+  "files": ""
+ },
+ "peeked": false
+}
