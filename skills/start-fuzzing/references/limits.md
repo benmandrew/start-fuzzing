@@ -26,9 +26,11 @@ macOS has no equivalent, so use a container or one worker with a low limit.
 
 When Linux runs out of memory, it kills a process of its own choosing, which may be the user's editor or terminal. A cap on the run keeps the damage inside it.
 
+The `fuzz/run.sh` templates take these limits from `FUZZ_RSS_MB`, `FUZZ_TIMEOUT`, and `FUZZ_WORKERS`.
+
 ## Workers
 
-Use at most half the cores on a machine that someone is using, under `nice`. Check that `workers * memory limit` fits in free memory, not in total memory.
+Use at most half the cores on a machine that someone is using, under `nice`. Check that `workers * memory limit` fits in free memory, not in total memory. `scripts/workers.sh` does both sums, and prints the command that caps the whole run.
 
 Start one worker until the target passes step 5. Then:
 

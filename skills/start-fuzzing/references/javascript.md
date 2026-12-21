@@ -1,5 +1,7 @@
 # JavaScript and TypeScript
 
+`templates/jazzerjs/run.sh` holds the commands below, with the limits. Copy it to `fuzz/run.sh`, with `templates/replay.sh`, and edit the lines marked `EDIT`.
+
 Use [Jazzer.js](https://github.com/CodeIntelligenceTesting/jazzer.js).
 
 ```sh

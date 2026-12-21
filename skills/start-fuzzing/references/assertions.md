@@ -24,11 +24,11 @@ Use what the project uses already. Otherwise take the form that a release build 
 
 ## Try them before you propose them
 
-1. Add them all to a temporary copy of the project.
-2. Run the project's tests there, then the target for 60 seconds from its saved corpus. If one fails, either the promise is weaker than you thought or you have found a bug, so triage it like a crash. Drop the ones that were wrong. Keep one that is right apart from the others, marked "add with the fix", because it would stop a program that works today.
+1. Write them all as one patch, in a temporary folder outside the project.
+2. Run the project's tests and the target in a copy: `scripts/in-copy.sh -p asserts.patch -- sh -c '<test command> && fuzz/run.sh 60'`. The target starts from its saved corpus. If one fails, either the promise is weaker than you thought or you have found a bug, so triage it like a crash. Drop the ones that were wrong. Keep one that is right apart from the others, marked "add with the fix", because it would stop a program that works today.
 3. Look past the target. A clean run says nothing about inputs that the target never builds, such as an empty list, a finite trace, or an odd name. Read the function's other callers, and try one such input by hand for each assertion that could meet it. Drop the assertion if a valid input breaks it.
 4. Break the code under a few of them, and see that they fire. Choose the ones whose promise is hardest to see in the code.
-5. Compare the inputs per second with and without them. If the target runs at less than half its speed, move the slow ones behind the fuzzing build.
+5. Compare the inputs per second with and without them, from `scripts/summarise.pl`. If the target runs at less than half its speed, move the slow ones behind the fuzzing build.
 
 ## Record and propose them
 

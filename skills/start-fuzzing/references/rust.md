@@ -1,5 +1,7 @@
 # Rust
 
+`templates/cargo-fuzz/run.sh` holds the commands below, with the limits. Copy it to `fuzz/run.sh`, with `templates/replay.sh`, and edit the lines marked `EDIT`.
+
 Use [cargo-fuzz](https://github.com/rust-fuzz/cargo-fuzz), which needs a nightly compiler.
 
 ```sh

@@ -1,5 +1,7 @@
 # C
 
+`templates/libfuzzer/run.sh` holds the commands below, with the limits. Copy it to `fuzz/run.sh`, with `templates/replay.sh`, and edit the lines marked `EDIT`.
+
 Use libFuzzer, which comes with Clang. Apple's Clang leaves it out, so on macOS use `$(brew --prefix llvm)/bin/clang`. Use AFL++ when the project builds only with GCC, or for long runs on many cores, as [c-extra.md](c-extra.md) describes.
 
 ```c

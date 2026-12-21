@@ -24,7 +24,7 @@ Timeouts and memory failures need a second look. Check whether the input is slow
 
 Most fuzzers stop at the first crash, so one bug hides the rest. A mode that ignores crashes, such as `-ignore_crashes=1`, does not help, because it saves the same bug hundreds of times and buries any new one. Once a bug is reported and not yet fixed, skip its inputs and run again:
 
-1. If a target has several checks, give each a short fixed name, and print the name when it fails. An environment variable such as `FUZZ_SKIP=round-trip,no-repeats` can then turn off the one that is known to fail.
+1. If a target has several checks, give each a short fixed name, and print the name when it fails. The environment variable `FUZZ_SKIP=round-trip,no-repeats` can then turn off the one that is known to fail. Put the name in `skip_default` in `fuzz/run.sh`, so that every run skips it. `fuzz/replay.sh` skips nothing, so it still shows the bug.
 2. If that would turn off too much, or the crash is inside the code, skip the narrowest class of inputs that reaches the bug. Put it behind a name as well, with a comment that names the finding.
 3. List every skip in the report, since a second bug behind it stays hidden.
 4. Remove the skip with the fix.

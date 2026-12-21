@@ -32,9 +32,9 @@ key="timeout="
 "\x0a"
 ```
 
-Only three escapes exist: `\\`, `\"`, and `\xNN`. Write a newline as `\x0a` and every byte outside ASCII in hex. libFuzzer refuses to start on a bad line and gives its number. AFL++ warns and carries on without the line, and it drops a raw non-ASCII byte without a word, so check the count that each prints at the start.
+Only three escapes exist: `\\`, `\"`, and `\xNN`. Write a newline as `\x0a` and every byte outside ASCII in hex. libFuzzer refuses to start on a bad line and gives its number. AFL++ warns and carries on without the line, and it drops a raw non-ASCII byte without a word. `scripts/check-dict.pl` finds both, and warns about tokens that are too long, too short, or repeated.
 
-Pass the file with `-dict=<file>` to the libFuzzer family, which includes cargo-fuzz, Atheris, and Jazzer.js, or with `-x <file>` to AFL++. Go's fuzzer has no dictionary, so put each token in a seed with `f.Add`.
+The `fuzz/run.sh` templates pass `fuzz/<name>.dict` when it exists. Otherwise, pass the file with `-dict=<file>` to the libFuzzer family, which includes cargo-fuzz, Atheris, and Jazzer.js, or with `-x <file>` to AFL++. Go's fuzzer has no dictionary, so put each token in a seed with `f.Add`.
 
 ## Let the tools help
 

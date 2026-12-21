@@ -1,5 +1,7 @@
 # Go
 
+`templates/go/run.sh` holds the commands below, with the limits. Copy it to `fuzz/run.sh`, with `templates/replay.sh`, and edit the lines marked `EDIT`.
+
 Fuzzing is part of `go test`. Put the target in a `_test.go` file beside the code.
 
 ```go

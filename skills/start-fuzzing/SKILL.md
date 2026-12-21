@@ -24,13 +24,26 @@ Build one target unless the user asks for more. They may give a number of target
 
 If the project has fuzz targets or a `PROGRESS.md` already, this run should cover new ground: read [returning.md](references/returning.md) after the survey. To build more than one target, read [several.md](references/several.md).
 
+## Scripts
+
+The `scripts/` and `templates/` folders in this skill's folder do the mechanical work, so that every run does it the same way and prints only a few lines. Each one stops with an error when its input is not what it expects. If one fails or does not fit the project, read the error, then do that part by hand as the references describe.
+
+| Script | Steps | What it does |
+| --- | --- | --- |
+| `scripts/survey.sh [DIR]` | 1, 2 | Lists languages, build files, and existing fuzzing, with lines and fix commits for each folder |
+| `scripts/check-dict.pl FILE` | 4 | Checks a dictionary's syntax, and counts its tokens |
+| `scripts/in-copy.sh [-p PATCH] -- COMMAND` | 5, 8 | Runs a command in a temporary copy of the project, with the patch applied only there. Then deletes the copy, and prints `git status` |
+| `scripts/summarise.pl LOG` | 5, 6, 9 | Gives inputs, speed, coverage, the result, and the failing input, from a libFuzzer or Go log |
+| `scripts/workers.sh [MB]` | 6 | Gives the number of workers that fit, and how to cap the whole run |
+| `templates/` | 4 | `fuzz/run.sh` and `fuzz/replay.sh` for each engine |
+
 ## Steps
 
 ### 1. Survey
 
 Find the languages, the build system, how the tests run, and any fuzzing that exists already (`fuzz/`, `LLVMFuzzerTestOneInput`, `func Fuzz`, `fuzz_target!`, `atheris`, `jazzer`, `proptest`, `hypothesis`, `fast-check`). If there is some, note which parts it covers and what it checks there, and whether it still builds. Look for a `PROGRESS.md` from an earlier run.
 
-Read only what you need, because everything you read stays in the context for the rest of the run. Find things with `git ls-files`, `wc -l`, and `grep -n`, then read a function by its line range. Never print a build file or a source file of more than about 200 lines whole, and cut long command output with `head` or `tail`. Read whole call paths only for the subsystem chosen in step 2.
+Start with `scripts/survey.sh`. Then read only what you need, because everything you read stays in the context for the rest of the run. Find things with `git ls-files`, `wc -l`, and `grep -n`, then read a function by its line range. Never print a build file or a source file of more than about 200 lines whole, and cut long command output with `head` or `tail`. Read whole call paths only for the subsystem chosen in step 2.
 
 Check that the build works and the tests pass before you add anything. If either fails, or there are no tests, say so in the report. Carry on with the parts that still build, and compile the target by hand if you must.
 
@@ -38,7 +51,7 @@ Then split the program into subsystems, and write down what each takes in, what 
 
 ### 2. Rank the subsystems
 
-List every subsystem with its size in lines, from a count of the source files and not from memory. Each one must end up scored, or dropped with a reason. A part that nobody mentions is the easiest to miss.
+List every subsystem with its size in lines, from the survey or `wc -l`, and not from memory. Each one must end up scored, or dropped with a reason. A part that nobody mentions is the easiest to miss.
 
 Look at two groups. Code that takes outside input: parsers, decoders, serialisers, and text transforms. Code that computes: evaluators, physics, path finding, layout, schedulers, compression, dates and units, and hand-written data structures.
 
@@ -84,13 +97,21 @@ Read only the reference for the language:
 - JavaScript and TypeScript: [javascript.md](references/javascript.md)
 - Others: [other.md](references/other.md)
 
+Every target gets two scripts in `fuzz/`, so that the user, a CI job, and the next run all run it the same way:
+
+- `fuzz/run.sh [SECONDS]` builds the target from the current source, then fuzzes for that long, 60 by default. It saves each failing input in `fuzz/crashes/` and the whole log in `fuzz/logs/run.log`, and prints a few lines. It exits with 0 if nothing failed, 1 if an input failed, and 2 if the build or the fuzzer failed.
+- `fuzz/replay.sh FILE` builds the target, then runs one input with every check on. It exits with 0 only if the input passes.
+- Both read these settings from the environment: `FUZZ_SKIP` ([triage.md](references/triage.md)), `FUZZ_EMPTY=1` to start from nothing, `FUZZ_WORKERS`, `FUZZ_RSS_MB`, `FUZZ_TIMEOUT`, and `FUZZ_MAX_LEN`.
+
+Copy `templates/<engine>/run.sh` and `templates/replay.sh`, and change only the lines marked `EDIT`. There are templates for `libfuzzer` (C and C++), `cargo-fuzz`, `go`, `atheris`, and `jazzerjs`. They expect seeds in `fuzz/seeds/<name>/` and a dictionary in `fuzz/<name>.dict`. For another tool, or a build that the template cannot express, write `run.sh` by hand to the same interface. If the project has a run script already, keep it, and add what the interface lacks.
+
 In every language:
 
 - Call the function in-process. Starting a program for each input is tens to hundreds of times slower.
 - Build valid inputs when the function has a precondition, or reject the invalid ones before the call. A crash from an input that no caller could send is a false alarm.
 - Let expected errors pass. Catch the exact error type the function documents, never every exception.
 - Make it deterministic. Fix random seeds, and reset any state that one input can leave for the next.
-- If it reads text or a file format, seed the corpus from the project's own tests, examples, and fixtures. Skip any that hold secrets or personal data. Also build it a dictionary of the tokens that the code looks for, as [dictionary.md](references/dictionary.md) describes. This is often the difference between finding nothing and finding a bug in seconds.
+- If it reads text or a file format, seed the corpus from the project's own tests, examples, and fixtures. Skip any that hold secrets or personal data. Also build it a dictionary of the tokens that the code looks for, as [dictionary.md](references/dictionary.md) describes, and check it with `scripts/check-dict.pl`. This is often the difference between finding nothing and finding a bug in seconds.
 - If it builds structured values from the bytes, neither of those applies. Start from an empty corpus.
 - Look for fixed limits in the source, such as a buffer's size or a maximum depth. Random changes rarely reach one, so add a seed at each limit and one past it, and check that the cap on input size lets them through.
 
@@ -98,17 +119,19 @@ In every language:
 
 A fuzzer that finds nothing looks the same as one that is broken. Before you believe a clean run:
 
-1. **Plant a bug.** Copy the project to a temporary folder, and plant the bug only there, because a session that stops early would leave it in the user's code. Break the copy in a way that the check should catch, in a branch that no seed reaches. An empty or one-byte input must not trigger it, since any target would find that. Run the target on an **empty corpus**, because a saved one can make a weak target look quick. If it does not report the bug within a minute, find out why. The input may never reach the bug, so look at [coverage.md](references/coverage.md) for a dictionary, a wrapper, or structured input. Or the check may not see it. Fix the target in the project, copy it across, and try again. If the target finds the bug only with its seeds, say so in the report, because it then depends on them. If a real crash comes first, keep it for step 7, get past it as [triage.md](references/triage.md) describes, and carry on until the planted one appears.
-2. **Delete the copy**, and confirm with `git status` that your own files are the only new changes in the project.
-3. **Look at the numbers.** Inputs per second must stay above zero, and coverage must rise above its starting value. Coverage that stops after a few inputs means that the fuzzer is stuck at an early check.
+1. **Plant a bug.** Write it as a patch in a temporary folder outside the project, then run `FUZZ_EMPTY=1 scripts/in-copy.sh -p bug.patch -- fuzz/run.sh 60`. The patch goes only into a copy, because a session that stops early would leave it in the user's code. The bug must break the code in a way that the check should catch, in a branch that no seed reaches. An empty or one-byte input must not trigger it, since any target would find that. `FUZZ_EMPTY=1` starts from an **empty corpus**, because a saved one can make a weak target look quick. If it does not report the bug within a minute, find out why. First check that the copy runs its own code: a Python package installed in editable mode, or a configured CMake build folder, points back at the original. The input may never reach the bug, so look at [coverage.md](references/coverage.md) for a dictionary, a wrapper, or structured input. Or the check may not see it. Fix the target in the project, copy it across, and try again. If the target finds the bug only with its seeds, say so in the report, because it then depends on them. If a real crash comes first, keep it for step 7, get past it as [triage.md](references/triage.md) describes, and carry on until the planted one appears.
+2. **Check the project.** `in-copy.sh` deletes the copy and prints `git status`. Your own files must be the only new changes.
+3. **Look at the numbers** that `scripts/summarise.pl fuzz/logs/in-copy.log` prints. Inputs per second must stay above zero, and coverage must rise above its starting value. Coverage that stops after a few inputs means that the fuzzer is stuck at an early check.
 
 ### 6. Run it
 
-Run for 60 seconds, then read the result and fix the weakest part:
+Run `fuzz/run.sh 60`, then read the result with `scripts/summarise.pl fuzz/logs/run.log`, and fix the weakest part:
 
 - Slow, under about 1,000 inputs a second for a small function: see [speed.md](references/speed.md).
 - Coverage flat: see [coverage.md](references/coverage.md).
 - Fast, with good coverage and no findings: strengthen the check, then run for longer.
+
+Before you add workers, run `scripts/workers.sh`, and use at most the number that it gives.
 
 Then read about 20 of the inputs in the corpus, and see what the code did with each. It may accept something that it should refuse, or refuse something valid, and no check reports that.
 
@@ -134,7 +157,7 @@ Write down what was covered, what was left, and any open findings in `PROGRESS.m
 Then tell the user, briefly:
 
 - the subsystem, the check, and the planted bug that proved the target
-- inputs run, inputs per second, coverage, and the exact command to run it again
+- inputs run, inputs per second, and coverage, from `summarise.pl`, and the command to run it again, which is `fuzz/run.sh`
 - each finding, with its minimised input, its class from step 7, and how long the fuzzer took to reach it. Say so if you found it by reading the code instead. Replay every input exactly as you print it, because one shortened by hand may no longer fail
 - what the target does **not** check
 
