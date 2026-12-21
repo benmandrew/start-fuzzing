@@ -6,21 +6,21 @@ It surveys your code, ranks the subsystems where fuzzing pays most, and asks whi
 
 It covers C, C++, Rust, Go, Python, JavaScript, and TypeScript, with pointers for other languages. "[You Should Be Using Fuzzing](https://benmandrew.com/articles/you-should-be-using-fuzzing)" explains the ideas behind it.
 
+The version at tag `eval-2026-12` was tested on ten projects in Claude Code with Claude Sonnet 5.5 and in [`pi`](https://github.com/earendil-works/pi) with GPT-6 Luna. Targets written with the skill caught a mean of 23 percentage points more planted faults than targets written without it (p = 0.016). [`case-study/WRITEUP.md`](case-study/WRITEUP.md) gives the design and the results.
+
 ## Install
 
 ```sh
 claude plugin install start-fuzzing --marketplace benmandrew/start-fuzzing
 ```
 
-That is for [Claude Code](https://claude.com/claude-code). The skill itself is plain Markdown in the open [Agent Skills](https://agentskills.io) format, and uses no features of one agent. For Codex, Gemini CLI, or another agent that reads `~/.agents/skills`, copy the folder there:
+For Codex, Gemini CLI, or another agent that reads [Agent Skills](https://agentskills.io) from `~/.agents/skills`, copy the folder there:
 
 ```sh
 git clone https://github.com/benmandrew/start-fuzzing
 mkdir -p ~/.agents/skills
 cp -R start-fuzzing/skills/start-fuzzing ~/.agents/skills/
 ```
-
-The version at tag `eval-2026-12` was evaluated on ten projects, with and without the skill, in Claude Code with Claude Sonnet 5.5 and in [`pi`](https://github.com/earendil-works/pi) with GPT-6 Luna. [`case-study/EVALUATION.md`](case-study/EVALUATION.md) gives the plan, and [`case-study/eval/results`](case-study/eval/results) the scores.
 
 ## Use
 
@@ -30,20 +30,12 @@ It builds one target by default. Ask for more with a number, the name of a part,
 
 ## Safety
 
-The skill tells the agent to read a target's whole call path before running it, to refuse code that can reach the network, credentials, or your files, and to cap every run. These are instructions to a model, so read the target yourself before you run it on anything that matters.
-
-It changes none of your existing code and opens no issues unless you agree. After a target works, it proposes assertions for the functions that the target ran, and adds only those that you accept.
+The skill tells the agent to read a target's whole call path before running it, to refuse code that can reach the network, credentials, or your files, and to cap every run. These are instructions to a model, so read the target yourself before you run it on anything that matters. The skill changes none of your existing code and opens no issues unless you agree. After a target works, it proposes assertions for the functions that the target ran, and adds only those that you accept.
 
 ## Sources
 
-The advice comes from "[You Should Be Using Fuzzing](https://benmandrew.com/articles/you-should-be-using-fuzzing)". The C advice also draws on Chris Wellons' "[Tips for more effective fuzz testing with AFL++](https://nullprogram.com/blog/2025/02/05/)", and the advice on reading the corpus draws on "[The Day I Fell in Love with Fuzzing](https://nullprogram.com/blog/2019/01/25/)", by the same author. For one tool in depth, see the [Trail of Bits Testing Handbook](https://appsec.guide/docs/fuzzing/).
+The C advice also draws on Chris Wellons' "[Tips for more effective fuzz testing with AFL++](https://nullprogram.com/blog/2025/02/05/)", and the advice on reading the corpus on his "[The Day I Fell in Love with Fuzzing](https://nullprogram.com/blog/2019/01/25/)". For one tool in depth, see the [Trail of Bits Testing Handbook](https://appsec.guide/docs/fuzzing/). The ranking of subsystems rests on three studies of real bugs:
 
-The ranking rests on three studies of real bugs:
-
-- Weissberg et al., [*SoK: Where to Fuzz?*](https://arxiv.org/abs/2502.08341) (2024), compares ways to choose a target on 1,600 OSS-Fuzz crashes.
-- Zhu and Böhme, [*Regression Greybox Fuzzing*](https://mboehme.github.io/paper/CCS21.pdf) (2021), shows that a project's first fuzzing bugs are mostly old ones.
-- Böhme and Falk, [*Fuzzing: On the Exponential Cost of Vulnerability Discovery*](https://mboehme.github.io/paper/FSE20.EmpiricalLaw.pdf) (2020), measures the rising cost of each new bug.
-
-## Licence
-
-MIT, see [`LICENSE`](LICENSE).
+- Weissberg et al., [*SoK: Where to Fuzz?*](https://arxiv.org/abs/2502.08341) (2024)
+- Zhu and Böhme, [*Regression Greybox Fuzzing*](https://mboehme.github.io/paper/CCS21.pdf) (2021)
+- Böhme and Falk, [*Fuzzing: On the Exponential Cost of Vulnerability Discovery*](https://mboehme.github.io/paper/FSE20.EmpiricalLaw.pdf) (2020)

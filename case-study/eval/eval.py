@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Runs the evaluation that ../EVALUATION.md plans. Needs Docker and Python 3.11.
+"""Runs the evaluation that ../WRITEUP.md describes. Needs Docker and Python 3.11.
 
   eval.py image                 build the Docker image
   eval.py prepare [PROJECT...]  fetch each project, and freeze the skill
